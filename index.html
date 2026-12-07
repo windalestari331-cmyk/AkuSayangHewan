@@ -1,0 +1,2532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PETUALANGAN MENGENAL HEWAN DI SEKITARKU - PAUD Kelompok B</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-top: #dff7fb;
+      --grass-mid: #edf8e8;
+      --sun-bot: #fffce6;
+      --primary: #ff7043;
+      --primary-dark: #d84315;
+      --teal: #26a69a;
+      --teal-dark: #00796b;
+      --amber: #ffca28;
+      --text-dark: #263238;
+      --text-muted: #546e7a;
+      --white: #ffffff;
+      --radius: 22px;
+      --shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--text-dark);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--grass-mid) 68%, var(--sun-bot) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, button, select {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Latar Belakang Alam Pastel */
+    .nature-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sun {
+      position: absolute;
+      top: 16px;
+      right: 26px;
+      font-size: 3.8rem;
+      animation: spinSun 30s linear infinite;
+    }
+
+    .cloud {
+      position: absolute;
+      font-size: 4.2rem;
+      opacity: 0.78;
+    }
+
+    .cloud-1 { top: 34px; left: -12%; animation: moveCloud 40s linear infinite; }
+    .cloud-2 { top: 96px; left: -22%; font-size: 3.2rem; animation: moveCloud 52s linear infinite 9s; }
+
+    .butterfly-anim {
+      position: absolute;
+      top: 150px;
+      left: 7%;
+      font-size: 2.3rem;
+      animation: flutterFly 4.5s ease-in-out infinite alternate;
+    }
+
+    .ground {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 44px;
+      background: #81c784;
+      border-top: 5px solid #66bb6a;
+    }
+
+    .deco {
+      position: absolute;
+      bottom: 10px;
+      font-size: 1.9rem;
+    }
+
+    @keyframes spinSun {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes moveCloud {
+      from { transform: translateX(0); }
+      to { transform: translateX(125vw); }
+    }
+
+    @keyframes flutterFly {
+      from { transform: translate(0, 0) rotate(-8deg); }
+      to { transform: translate(28px, -18px) rotate(10deg); }
+    }
+
+    /* Bilah Navigasi Atas */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .pill-badge {
+      background: #fff8e1;
+      border: 2px solid #ffe082;
+      border-radius: 50px;
+      padding: 6px 14px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #80cbc4;
+      background: #e0f2f1;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .btn-home {
+      background: #29b6f6;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 8px 18px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #0288d1;
+    }
+
+    .btn-home:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #0288d1;
+    }
+
+    /* Kontainer */
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px 16px 76px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Halaman Pembuka */
+    .welcome-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 34px 24px;
+      max-width: 760px;
+      margin: 20px auto;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 5px solid #ffd54f;
+    }
+
+    .scene-banner {
+      background: linear-gradient(180deg, #e1f5fe 0%, #e8f5e9 100%);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .scene-building {
+      font-size: 3.2rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .animal-parade {
+      font-size: 2.8rem;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .anim-hop { animation: hopAnim 1.5s infinite alternate; }
+    .anim-walk { animation: walkAnim 1.8s infinite alternate; }
+    .anim-fly { animation: flyAnim 2.2s infinite alternate; }
+    .anim-fly-delay { animation: flyAnim 2.2s infinite alternate 0.6s; }
+
+    @keyframes hopAnim {
+      from { transform: translateY(0); }
+      to { transform: translateY(-10px); }
+    }
+
+    @keyframes walkAnim {
+      from { transform: translateX(-5px); }
+      to { transform: translateX(5px); }
+    }
+
+    @keyframes flyAnim {
+      from { transform: translateY(-4px) rotate(-6deg); }
+      to { transform: translateY(-14px) rotate(6deg); }
+    }
+
+    .main-title {
+      font-size: clamp(1.85rem, 4.5vw, 2.85rem);
+      color: #e65100;
+      text-shadow: 2px 2px 0 #ffe082;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .welcome-speech {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 6px;
+    }
+
+    .sub-caption {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .name-input-box {
+      max-width: 420px;
+      margin: 0 auto 22px;
+      text-align: left;
+    }
+
+    .name-input-box label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 1.1rem;
+    }
+
+    .name-input-box input {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1.2rem;
+      border-radius: 16px;
+      border: 3px solid #80cbc4;
+      font-family: 'Fredoka', sans-serif;
+      user-select: text;
+    }
+
+    /* Tombol Besar */
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.18rem;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--primary-dark);
+    }
+
+    .btn-primary:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--primary-dark);
+    }
+
+    .btn-xl {
+      font-size: 1.45rem;
+      padding: 18px 42px;
+    }
+
+    .btn-large {
+      font-size: 1.28rem;
+      padding: 16px 30px;
+    }
+
+    .btn-secondary {
+      background: #e0f2f1;
+      color: var(--teal-dark);
+      border: 2px solid #80cbc4;
+      padding: 11px 20px;
+      font-size: 1.05rem;
+      border-radius: 50px;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #b2dfdb;
+    }
+
+    .btn-sm {
+      padding: 7px 16px;
+      font-size: 0.95rem;
+    }
+
+    .welcome-sub-actions, .btn-group-center {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pulse {
+      animation: pulseScale 2s infinite;
+    }
+
+    @keyframes pulseScale {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* Header Card */
+    .header-card {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .header-card h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      color: var(--teal-dark);
+      margin-bottom: 4px;
+    }
+
+    /* Grid Menu Utama */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 16px;
+    }
+
+    .menu-tile {
+      border: none;
+      border-radius: var(--radius);
+      padding: 22px 14px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
+      color: var(--text-dark);
+    }
+
+    .menu-tile:hover {
+      transform: translateY(-5px);
+    }
+
+    .tile-emoji {
+      font-size: 3.5rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .t-green { background: #c8e6c9; border-bottom: 6px solid #66bb6a; }
+    .t-blue { background: #bbdefb; border-bottom: 6px solid #42a5f5; }
+    .t-orange { background: #ffe0b2; border-bottom: 6px solid #ffa726; }
+    .t-purple { background: #e1bee7; border-bottom: 6px solid #ab47bc; }
+    .t-yellow { background: #fff9c4; border-bottom: 6px solid #fbc02d; }
+    .t-pink { background: #f8bbd0; border-bottom: 6px solid #ec407a; }
+    .t-amber { background: #ffecb3; border-bottom: 6px solid #ffb300; }
+    .t-teal { background: #b2dfdb; border-bottom: 6px solid #26a69a; }
+    .t-cyan { background: #b2ebf2; border-bottom: 6px solid #26c6da; }
+    .t-indigo { background: #c5cae9; border-bottom: 6px solid #5c6bc0; }
+
+    /* Tab & Grid Hewan */
+    .tab-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: white;
+      border: 3px solid #b0bec5;
+      padding: 10px 18px;
+      border-radius: 50px;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal-dark);
+    }
+
+    .animal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+    }
+
+    .animal-card, .info-tile {
+      background: white;
+      border-radius: var(--radius);
+      padding: 20px 14px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      border: 4px solid #e0f2f1;
+      transition: transform 0.18s;
+    }
+
+    .animal-card:hover, .info-tile:hover {
+      transform: scale(1.04);
+      border-color: var(--amber);
+    }
+
+    .big-emoji {
+      font-size: 4.2rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .cards-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 26px;
+      max-width: 540px;
+      width: 100%;
+      position: relative;
+      text-align: center;
+      border: 5px solid #ffd54f;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .guide-modal {
+      max-width: 740px;
+      text-align: left;
+    }
+
+    .guide-scroll {
+      max-height: 66vh;
+      overflow-y: auto;
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+
+    .guide-scroll h4 {
+      color: var(--teal-dark);
+      margin: 14px 0 6px;
+    }
+
+    .guide-scroll ul, .guide-scroll ol {
+      padding-left: 22px;
+    }
+
+    .btn-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: #ef5350;
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .detail-emoji { font-size: 5.5rem; margin-bottom: 6px; }
+    .group-tag {
+      display: inline-block;
+      background: #e0f2f1;
+      color: var(--teal-dark);
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .detail-list {
+      background: #f1f8e9;
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: left;
+      line-height: 1.65;
+      font-size: 1.05rem;
+    }
+
+    /* Habitat Showcase & Matching Game */
+    .habitat-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .hab-badge-card {
+      background: white;
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      cursor: pointer;
+      border-bottom: 4px solid #4fc3f7;
+    }
+
+    .hab-badge-card span { font-size: 2.3rem; display: block; }
+
+    .game-panel, .storybook-box, .report-box {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .feedback-banner {
+      background: #fff8e1;
+      border: 3px solid #ffd54f;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 14px 0;
+    }
+
+    .feedback-banner.ok {
+      background: #c8e6c9;
+      border-color: #43a047;
+      color: #1b5e20;
+    }
+
+    .feedback-banner.warn {
+      background: #ffecb3;
+      border-color: #ff9800;
+      color: #e65100;
+    }
+
+    .match-arena {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 18px;
+      text-align: left;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .match-arena { grid-template-columns: 1fr; }
+    }
+
+    .match-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .drag-card {
+      background: #e1f5fe;
+      border: 3px solid #4fc3f7;
+      border-radius: 16px;
+      padding: 12px 16px;
+      text-align: center;
+      cursor: grab;
+      min-width: 112px;
+      font-weight: 700;
+    }
+
+    .drag-card.selected {
+      background: #fff59d;
+      border-color: #fbc02d;
+      transform: scale(1.06);
+    }
+
+    .drag-card.done {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .drag-card span { font-size: 2.8rem; display: block; }
+
+    .drop-card {
+      background: #f1f8e9;
+      border: 3px dashed #81c784;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      min-width: 140px;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .drop-card.done {
+      background: #c8e6c9;
+      border-style: solid;
+      border-color: #43a047;
+    }
+
+    .drop-card span { font-size: 2.6rem; display: block; }
+
+    /* Speaker & Pilihan */
+    .btn-speaker-huge {
+      background: #ab47bc;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 150px;
+      height: 150px;
+      font-size: 3rem;
+      cursor: pointer;
+      box-shadow: 0 8px 0 #7b1fa2;
+      margin: 10px auto 12px;
+    }
+
+    .btn-speaker-huge span { font-size: 1rem; display: block; }
+    .hint-label { color: var(--text-muted); margin-bottom: 10px; }
+
+    .options-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .options-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .choice-tile {
+      background: #f5f5f5;
+      border: 3px solid #cfd8dc;
+      border-radius: 18px;
+      padding: 18px 14px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .choice-tile:hover {
+      background: #e0f7fa;
+      border-color: #26c6da;
+    }
+
+    .choice-tile.correct {
+      background: #c8e6c9;
+      border-color: #43a047;
+    }
+
+    .choice-tile.wrong {
+      background: #ffcdd2;
+      border-color: #e53935;
+    }
+
+    /* Cerita Bergambar */
+    .page-pill {
+      display: inline-block;
+      background: #ffe0b2;
+      color: #e65100;
+      padding: 5px 16px;
+      border-radius: 50px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .story-art-box {
+      font-size: 5rem;
+      background: #e0f7fa;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .story-paragraph {
+      font-size: 1.25rem;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .story-quiz-panel {
+      background: #f9fbe7;
+      border: 2px solid #dce775;
+      border-radius: 18px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+
+    .story-nav-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    /* Kuis */
+    .quiz-header-meta {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .progress-bg {
+      background: #eceff1;
+      height: 14px;
+      border-radius: 50px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-bar {
+      background: var(--teal);
+      height: 100%;
+      transition: width 0.3s;
+    }
+
+    .quiz-visual { font-size: 5rem; margin: 8px 0; }
+    .quiz-question { font-size: 1.45rem; margin-bottom: 10px; }
+    .trophy-icon { font-size: 5rem; }
+    .final-score { font-size: 1.8rem; color: #e65100; margin: 10px 0; }
+
+    .motivation-card {
+      background: #e8f5e9;
+      border: 2px solid #66bb6a;
+      padding: 14px;
+      border-radius: 16px;
+      font-size: 1.15rem;
+      margin: 14px 0;
+    }
+
+    /* Hasil Belajar & Integrasi */
+    .report-box { text-align: left; }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .rep-item {
+      background: #f8f9fa;
+      padding: 14px;
+      border-radius: 16px;
+      border-left: 5px solid #29b6f6;
+    }
+
+    .rep-item span { display: block; font-size: 0.9rem; color: var(--text-muted); }
+    .rep-item strong { font-size: 1.15rem; }
+    .rep-item.highlight { background: #e8f5e9; border-left-color: #43a047; }
+
+    .dev-select {
+      width: 100%;
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 2px solid #66bb6a;
+      font-size: 1rem;
+      background: white;
+    }
+
+    textarea, .url-row input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid #90a4ae;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      margin-top: 6px;
+      user-select: text;
+    }
+
+    .integration-panel {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 2px dashed #cfd8dc;
+    }
+
+    .url-row {
+      display: flex;
+      gap: 10px;
+      margin: 8px 0;
+      flex-wrap: wrap;
+    }
+
+    .url-row input { flex: 1; min-width: 240px; margin-top: 0; }
+    .conn-status { font-weight: 700; margin: 8px 0 12px; }
+
+    .consent-check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fffde7;
+      border: 2px solid #ffe082;
+      padding: 12px 14px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .consent-check input { width: 20px; height: 20px; }
+
+    .bottom-nav {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-back {
+      background: #546e7a;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .star-toast {
+      position: fixed;
+      top: 75px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ffca28;
+      color: #3e2723;
+      padding: 12px 26px;
+      border-radius: 50px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      z-index: 200;
+      animation: toastPop 1.8s ease forwards;
+    }
+
+    @keyframes toastPop {
+      0% { opacity: 0; transform: translate(-50%, -15px) scale(0.8); }
+      20% { opacity: 1; transform: translate(-50%, 0) scale(1.05); }
+      80% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -15px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Latar Belakang Alam Pastel & Animasi Lembut -->
+  <div class="nature-bg" aria-hidden="true">
+    <div class="sun">☀️</div>
+    <div class="cloud cloud-1">☁️</div>
+    <div class="cloud cloud-2">☁️</div>
+    <div class="butterfly-anim">🦋</div>
+    <div class="ground">
+      <span class="deco" style="left: 5%;">🌻</span>
+      <span class="deco" style="left: 18%;">🌿</span>
+      <span class="deco" style="left: 38%;">🌷</span>
+      <span class="deco" style="left: 62%;">🌼</span>
+      <span class="deco" style="left: 80%;">🌿</span>
+      <span class="deco" style="left: 92%;">🌸</span>
+    </div>
+  </div>
+
+  <!-- Bilah Navigasi Atas -->
+  <header id="top-bar" class="top-bar hidden">
+    <div class="pill-badge">
+      <span>🎒</span>
+      <strong id="nav-child-name">Petualang Cilik</strong>
+    </div>
+    <div class="pill-badge">
+      <span>⭐ <strong id="nav-stars">0</strong></span>
+      <span>🏆 <strong id="nav-points">0</strong> Poin</span>
+    </div>
+    <div class="nav-right">
+      <button id="btn-music-top" class="btn-circle" title="Musik Latar" onclick="toggleMusic()">🎵</button>
+      <button class="btn-home" onclick="goHome()">🏠 Beranda</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. HALAMAN PEMBUKA -->
+    <section id="screen-welcome" class="screen active">
+      <div class="welcome-card">
+        <div class="scene-banner">
+          <span class="scene-building">🏡🏫🌳</span>
+          <div class="animal-parade">
+            <span class="anim-hop">🐱</span>
+            <span class="anim-walk">🐔</span>
+            <span class="anim-fly">🐦</span>
+            <span class="anim-fly-delay">🦋</span>
+            <span class="anim-hop">🐰</span>
+            <span class="anim-walk">🐄</span>
+            <span class="anim-hop">🐐</span>
+          </div>
+        </div>
+
+        <h1 class="main-title">PETUALANGAN MENGENAL<br>HEWAN DI SEKITARKU</h1>
+        <p class="welcome-speech">"Halo teman-teman! Ayo kita mengenal hewan yang ada di sekitar kita!"</p>
+        <p class="sub-caption">Media Pembelajaran Interaktif PAUD Kelompok B (Usia 5–6 Tahun)</p>
+
+        <div class="name-input-box">
+          <label for="child-name-input">Tulis Nama Kamu di Sini:</label>
+          <input type="text" id="child-name-input" placeholder="Ketik nama anak..." maxlength="30" autocomplete="off">
+        </div>
+
+        <button class="btn-primary btn-xl pulse" onclick="startAdventure()">🚀 MULAI PETUALANGAN</button>
+
+        <div class="welcome-sub-actions">
+          <button id="btn-music-welcome" class="btn-secondary" onclick="toggleMusic()">🎵 Musik Pembuka: MATI</button>
+          <button class="btn-secondary" onclick="openModal('modal-guide')">👩‍🏫 Panduan Guru & Spreadsheet</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BERANDA PETUALANGAN (MENU UTAMA) -->
+    <section id="screen-home" class="screen">
+      <div class="header-card">
+        <h2>🗺️ Peta Petualangan Hewan di Sekitarku</h2>
+        <p>Sentuh salah satu kartu petualangan di bawah ini untuk bermain sambil belajar!</p>
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-tile t-green" onclick="navigate('screen-mengenal')">
+          <span class="tile-emoji">🐾</span>
+          <h3>Mengenal Hewan</h3>
+          <p>Rumah, Kebun, Ternak & Air</p>
+        </button>
+
+        <button class="menu-tile t-blue" onclick="navigate('screen-habitat')">
+          <span class="tile-emoji">🏡</span>
+          <h3>Habitat Hewan</h3>
+          <p>Tempat Tinggal Hewan</p>
+        </button>
+
+        <button class="menu-tile t-orange" onclick="navigate('screen-makanan')">
+          <span class="tile-emoji">🥕</span>
+          <h3>Makanan Hewan</h3>
+          <p>Makanan Kesukaan</p>
+        </button>
+
+        <button class="menu-tile t-purple" onclick="navigate('screen-suara-gerak')">
+          <span class="tile-emoji">🔊</span>
+          <h3>Suara & Gerakan</h3>
+          <p>Tebak Suara & Tirukan</p>
+        </button>
+
+        <button class="menu-tile t-yellow" onclick="navigate('screen-manfaat')">
+          <span class="tile-emoji">🍯</span>
+          <h3>Manfaat Hewan</h3>
+          <p>Peran Hewan Bagi Kita</p>
+        </button>
+
+        <button class="menu-tile t-pink" onclick="navigate('screen-permainan')">
+          <span class="tile-emoji">🎮</span>
+          <h3>5 Permainan Seru</h3>
+          <p>Kumpulkan Bintang</p>
+        </button>
+
+        <button class="menu-tile t-amber" onclick="navigate('screen-cerita')">
+          <span class="tile-emoji">📖</span>
+          <h3>Cerita Bergambar</h3>
+          <p>Petualangan Beni & Ibu</p>
+        </button>
+
+        <button class="menu-tile t-teal" onclick="navigate('screen-sayang')">
+          <span class="tile-emoji">💖</span>
+          <h3>Aku Sayang Hewan</h3>
+          <p>Perilaku Baik & Salah</p>
+        </button>
+
+        <button class="menu-tile t-cyan" onclick="navigate('screen-kuis')">
+          <span class="tile-emoji">❓</span>
+          <h3>Kuis & Evaluasi</h3>
+          <p>10 Pertanyaan Bintang</p>
+        </button>
+
+        <button class="menu-tile t-indigo" onclick="navigate('screen-hasil')">
+          <span class="tile-emoji">📊</span>
+          <h3>Hasil Belajar</h3>
+          <p>Observasi & Spreadsheet</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. MENU MENGENAL HEWAN DI SEKITARKU -->
+    <section id="screen-mengenal" class="screen">
+      <div class="header-card">
+        <h2>🐾 Mengenal Hewan di Sekitarku</h2>
+        <p>Pilih lingkungan hewan, lalu sentuh gambar hewan untuk mendengar penjelasan lengkapnya!</p>
+      </div>
+
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="renderAnimalGroup('rumah', this)">🏡 A. Sekitar Rumah</button>
+        <button class="tab-btn" onclick="renderAnimalGroup('kebun', this)">🌿 B. Lingkungan Kebun</button>
+        <button class="tab-btn" onclick="renderAnimalGroup('peternakan', this)">🐄 C. Peternakan</button>
+        <button class="tab-btn" onclick="renderAnimalGroup('perairan', this)">💧 D. Perairan</button>
+      </div>
+
+      <div id="animal-cards-grid" class="animal-grid"></div>
+
+      <div class="bottom-nav">
+        <button class="btn-back" onclick="goHome()">⬅️ Kembali ke Beranda</button>
+      </div>
+    </section>
+
+    <!-- MODAL DETAIL HEWAN -->
+    <div id="modal-animal" class="modal hidden" onclick="closeModal('modal-animal')">
+      <div class="modal-card detail-popup" onclick="event.stopPropagation()">
+        <button class="btn-close" onclick="closeModal('modal-animal')">✖</button>
+        <div id="md-emoji" class="detail-emoji">🐱</div>
+        <h3 id="md-name">Kucing</h3>
+        <span id="md-group" class="group-tag">Hewan di Sekitar Rumah</span>
+        <div class="detail-list">
+          <p><strong>👀 Ciri-ciri Tubuh:</strong> <span id="md-traits"></span></p>
+          <p><strong>🍽️ Makanan:</strong> <span id="md-food"></span></p>
+          <p><strong>🏡 Tempat Hidup:</strong> <span id="md-habitat"></span></p>
+          <p><strong>🏃 Cara Bergerak:</strong> <span id="md-move"></span></p>
+          <p><strong>🌟 Manfaat:</strong> <span id="md-benefit"></span></p>
+        </div>
+        <div class="btn-group-center">
+          <button class="btn-primary" onclick="speakSelectedAnimal()">🗣️ Dengarkan Penjelasan</button>
+          <button class="btn-secondary" onclick="playSelectedAnimalSound()">🔊 Suara Hewan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. MENU HABITAT HEWAN -->
+    <section id="screen-habitat" class="screen">
+      <div class="header-card">
+        <h2>🏡 Habitat & Tempat Tinggal Hewan</h2>
+        <p>Mengenal berbagai tempat hidup hewan dan bermain mencocokkan rumah hewan!</p>
+      </div>
+
+      <div class="habitat-showcase" id="habitat-info-list"></div>
+
+      <div class="game-panel">
+        <h3>🎯 Permainan: Antar Hewan ke Tempat Tinggalnya</h3>
+        <p>Seret gambar hewan ke habitatnya, atau sentuh hewan lalu sentuh habitatnya!</p>
+        <div id="hab-feedback" class="feedback-banner">Ayo bantu hewan-hewan ini menemukan tempat tinggalnya!</div>
+        <div class="match-arena">
+          <div>
+            <h4>Pilih Hewan:</h4>
+            <div id="hab-sources" class="match-list"></div>
+          </div>
+          <div>
+            <h4>Tempat Tinggal (Habitat):</h4>
+            <div id="hab-targets" class="match-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="btn-back" onclick="goHome()">⬅️ Kembali ke Beranda</button>
+        <button class="btn-secondary" onclick="initHabitatMatch()">🔄 Ulangi Permainan</button>
+      </div>
+    </section>
+
+    <!-- 4. MENU MAKANAN HEWAN -->
+    <section id="screen-makanan" class="screen">
+      <div class="header-card">
+        <h2>🥕 Makanan Hewan di Sekitarku</h2>
+        <p>Pasangkan setiap hewan dengan makanan kesukaannya!</p>
+      </div>
+
+      <div class="game-panel">
+        <div id="food-feedback" class="feedback-banner">Sentuh atau seret gambar hewan menuju makanan yang sesuai!</div>
+        <div class="match-arena">
+          <div>
+            <h4>Pilih Hewan:</h4>
+            <div id="food-sources" class="match-list"></div>
+          </div>
+          <div>
+            <h4>Makanan Hewan:</h4>
+            <div id="food-targets" class="match-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="btn-back" onclick="goHome()">⬅️ Kembali ke Beranda</button>
+        <button class="btn-secondary" onclick="initFoodMatch()">🔄 Ulangi Permainan</button>
+      </div>
+    </section>
+
+    <!-- 5. MENU SUARA DAN GERAKAN HEWAN -->
+    <section id="screen-suara-gerak" class="screen">
+      <div class="header-card">
+        <h2>🔊 Suara dan Gerakan Hewan</h2>
+        <p>Dengarkan suara hewan lalu tebak gambarnya, kemudian ayo tirukan gerakannya!</p>
+      </div>
+
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="switchSoundMoveTab('suara', this)">🔊 Tebak Suara Hewan</button>
+        <button class="tab-btn" onclick="switchSoundMoveTab('gerakan', this)">🤸 Tirukan Gerakan Hewan</button>
+      </div>
+
+      <!-- Panel Tebak Suara -->
+      <div id="panel-suara" class="game-panel">
+        <button class="btn-speaker-huge pulse" onclick="playCurrentSoundQuiz()">🔊<br><span>Putar Suara</span></button>
+        <p class="hint-label">Tekan tombol speaker di atas untuk mendengar suara hewan</p>
+        <div id="sound-choices" class="options-grid-3"></div>
+        <div id="sound-feedback" class="feedback-banner">Siap menebak suara hewan?</div>
+        <button class="btn-primary" onclick="nextSoundChallenge()">➡️ Lanjut Suara Berikutnya</button>
+      </div>
+
+      <!-- Panel Menirukan Gerakan -->
+      <div id="panel-gerakan" class="game-panel hidden">
+        <h3>🤸 Ayo Bergerak Bersama Teman!</h3>
+        <p>Sentuh kartu di bawah ini, dengarkan petunjuknya, dan tirukan gerakan hewannya!</p>
+        <div id="movement-grid" class="cards-grid-3" style="margin-top: 16px;"></div>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="btn-back" onclick="goHome()">⬅️ Kembali ke Beranda</button>
+      </div>
+    </section>
+
+    <!-- 6. MENU MANFAAT HEWAN -->
+    <section id="screen-manfaat" class="screen">
+      <div class="header-card">
+        <h2>🍯 Manfaat Hewan Bagi Kehidupan</h2>
+        <p>Sentuh setiap kartu untuk mendengar cerita singkat tentang kebaikan hewan bagi manusia dan alam!</p>
+      </div>
+
+      <div id="benefits-grid" class="cards-grid-3"></div>
+
+      <div class="bottom-nav">
+        <button class="btn-back" onclick="goHome()">⬅️ Kembali ke Beranda</button>
+      </div>
+    </section>
+
+    <!-- 7. MENU PERMAINAN INTERAKTIF (5 PERMAINAN) -->
+    <section id="screen-permainan" class="screen">
+      <div class="header-card">
+        <h2>🎮 5 Permainan Edukatif Interaktif</h2>
+        <p>Pilih salah satu permainan di bawah ini untuk mengumpulkan bintang penghargaan!</p>
+      </div>
+
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="startMiniGame(1, this)">1. Tebak Nama</button>
+        <button class="tab-btn" onclick="startMiniGame(2, this)">2. Cocok Makanan</button>
+        <button class="tab-btn" onclick="startMiniGame(3, this)">3. Cocok Habitat</button>
+        <button class="tab-btn" onclick="startMiniGame(4, this)">4. Tebak Suara</button>
+        <button class="tab-btn" onclick="startMiniGame(5, this)">5. Kelompokkan Hewan</button>
+      </div>
+
+      <div id="minigame-area" class="game-panel"></div>
+
+      <div class="bottom-nav">
+        <button class="btn-back" onclick="goHome()">⬅️ Kembali ke Beranda</button>
+      </div>
+    </section>
+
+    <!-- 8. MENU CERITA BERGAMBAR -->
+    <section id="screen-cerita" class="screen">
+      <div class="header-card">
+        <h2>📖 Cerita Bergambar Interaktif</h2>
+        <p><strong>"Petualangan Beni Mengenal Hewan di Sekitar Rumah"</strong></p>
+      </div>
+
+      <div class="storybook-box">
+        <div class="page-pill" id="story-page-indicator">Halaman 1 dari 6</div>
+        <div class="story-art-box" id="story-visual">👦🏻👩🏻🏡🐱</div>
+        <p class="story-paragraph" id="story-text"></p>
+        <button class="btn-secondary" onclick="speakStoryCurrent()">🔊 Dengarkan Narasi Cerita</button>
+
+        <div class="story-quiz-panel">
+          <h4 id="story-question"></h4>
+          <div id="story-options" class="options-grid-2"></div>
+          <div id="story-feedback" class="feedback-banner">Sentuh jawaban yang tepat di atas!</div>
+        </div>
+
+        <div class="story-nav-row">
+          <button id="btn-prev-story" class="btn-secondary" onclick="moveStory(-1)">⬅️ Sebelumnya</button>
+          <button id="btn-next-story" class="btn-primary" onclick="moveStory(1)">Lanjut Halaman ➡️</button>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="btn-back" onclick="goHome()">⬅️ Kembali ke Beranda</button>
+      </div>
+    </section>
+
+    <!-- 9. MENU AKU SAYANG HEWAN -->
+    <section id="screen-sayang" class="screen">
+      <div class="header-card">
+        <h2>💖 Aku Sayang Hewan</h2>
+        <p>Pelajari cara menyayangi hewan dan pilih gambar perilaku yang benar!</p>
+      </div>
+
+      <div id="care-tips-grid" class="cards-grid-4"></div>
+
+      <div class="game-panel" style="margin-top: 22px;">
+        <h3>🌟 Permainan: Pilih Perilaku yang Benar Menyayangi Hewan</h3>
+        <div id="care-game-options" class="options-grid-2"></div>
+        <div id="care-game-fb" class="feedback-banner">Sentuh gambar perilaku yang baik terhadap hewan!</div>
+        <button class="btn-secondary" onclick="nextCareGameRound()">➡️ Tantangan Berikutnya</button>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="btn-back" onclick="goHome()">⬅️ Kembali ke Beranda</button>
+      </div>
+    </section>
+
+    <!-- 10. MENU KUIS DAN EVALUASI (10 PERTANYAAN) -->
+    <section id="screen-kuis" class="screen">
+      <div class="header-card">
+        <h2>❓ Kuis & Evaluasi Petualang</h2>
+        <p>Jawab 10 pertanyaan sederhana. Setiap jawaban benar mendapatkan 10 poin!</p>
+      </div>
+
+      <div id="quiz-active-box" class="game-panel">
+        <div class="quiz-header-meta">
+          <span id="quiz-step-label">Pertanyaan 1 dari 10</span>
+          <span id="quiz-score-label">Skor Kuis: 0</span>
+        </div>
+        <div class="progress-bg">
+          <div id="quiz-progress-bar" class="progress-bar" style="width: 10%;"></div>
+        </div>
+
+        <div id="quiz-art" class="quiz-visual">🐱</div>
+        <h3 id="quiz-prompt" class="quiz-question"></h3>
+        <button class="btn-secondary btn-sm" onclick="speakQuizCurrent()">🔊 Bacakan Pertanyaan</button>
+
+        <div id="quiz-choices" class="options-grid-3"></div>
+        <div id="quiz-feedback" class="feedback-banner">Pilih gambar jawaban yang benar!</div>
+
+        <button id="btn-next-quiz" class="btn-primary hidden" onclick="advanceQuiz()">➡️ Lanjut Soal Berikutnya</button>
+      </div>
+
+      <div id="quiz-finish-box" class="game-panel hidden">
+        <div class="trophy-icon">🏆</div>
+        <h2>Kuis Selesai!</h2>
+        <p class="final-stat">Jumlah Jawaban Benar: <strong id="final-correct">0</strong> dari 10</p>
+        <p class="final-score">Skor Akhir: <strong id="final-score">0</strong> Poin</p>
+        <div id="final-motivation" class="motivation-card"></div>
+        <div class="btn-group-center">
+          <button class="btn-secondary" onclick="startQuiz()">🔄 Ulangi Kuis</button>
+          <button class="btn-primary" onclick="navigate('screen-hasil')">📊 Lihat Hasil Belajar</button>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="btn-back" onclick="goHome()">⬅️ Kembali ke Beranda</button>
+      </div>
+    </section>
+
+    <!-- 11. MENU HASIL BELAJAR & INTEGRASI GOOGLE SPREADSHEET / DOCS -->
+    <section id="screen-hasil" class="screen">
+      <div class="header-card">
+        <h2>📊 Hasil Belajar & Catatan Observasi Guru</h2>
+        <p>Penilaian perkembangan mempertimbangkan pengamatan guru, interaksi, dan proses belajar anak.</p>
+      </div>
+
+      <div class="report-box">
+        <div class="report-grid">
+          <div class="rep-item">
+            <span>Nama Anak</span>
+            <strong id="rep-name">-</strong>
+          </div>
+          <div class="rep-item">
+            <span>Tanggal Kegiatan</span>
+            <strong id="rep-date">-</strong>
+          </div>
+          <div class="rep-item">
+            <span>Permainan Diselesaikan</span>
+            <strong id="rep-games">0 Permainan</strong>
+          </div>
+          <div class="rep-item">
+            <span>Jumlah Jawaban Benar</span>
+            <strong id="rep-correct">0 Jawaban</strong>
+          </div>
+          <div class="rep-item">
+            <span>Skor Akhir</span>
+            <strong id="rep-score">0 Poin</strong>
+          </div>
+          <div class="rep-item highlight">
+            <span>Deskripsi Perkembangan (Observasi)</span>
+            <select id="rep-dev-select" class="dev-select" onchange="updateTeacherNoteTemplate()">
+              <option value="Berkembang Sangat Baik (BSB)">Berkembang Sangat Baik (BSB)</option>
+              <option value="Berkembang Sesuai Harapan (BSH)">Berkembang Sesuai Harapan (BSH)</option>
+              <option value="Mulai Berkembang (MB)">Mulai Berkembang (MB)</option>
+              <option value="Belum Berkembang (BB)">Belum Berkembang (BB)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="note-section">
+          <label for="rep-teacher-note"><strong>📝 Catatan Pengamatan Guru (Proses Belajar & Interaksi Anak):</strong></label>
+          <textarea id="rep-teacher-note" rows="3"></textarea>
+        </div>
+
+        <!-- Panel Persetujuan Guru & Integrasi Google Spreadsheet -->
+        <div class="integration-panel">
+          <h4>☁️ Integrasi Google Spreadsheet & Google Docs</h4>
+          <div class="url-row">
+            <input type="text" id="gas-url" placeholder="Tempel URL Web App Google Apps Script (https://script.google.com/macros/s/...)">
+            <button class="btn-secondary" onclick="saveWebAppUrl()">💾 Simpan URL</button>
+          </div>
+          <p id="conn-status" class="conn-status">Memeriksa koneksi internet...</p>
+
+          <label class="consent-check">
+            <input type="checkbox" id="teacher-approval-check">
+            <span>Saya sebagai guru menyetujui penyimpanan data hasil belajar anak ini ke Google Spreadsheet sekolah.</span>
+          </label>
+
+          <div class="btn-group-center">
+            <button class="btn-primary btn-large" onclick="saveLearningResult()">📤 SIMPAN HASIL BELAJAR</button>
+            <button class="btn-secondary" onclick="syncOfflineQueue()">🔄 Kirim Data Offline (<span id="offline-badge">0</span>)</button>
+            <button class="btn-secondary" onclick="exportReportForDocs()">📄 Salin Laporan untuk Google Docs</button>
+          </div>
+
+          <div id="sync-status-msg" class="feedback-banner hidden"></div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="btn-back" onclick="goHome()">⬅️ Kembali ke Beranda</button>
+        <button class="btn-secondary" onclick="openModal('modal-guide')">📖 Baca Panduan Lengkap</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL PANDUAN PEMASANGAN, SPREADSHEET & GURU -->
+  <div id="modal-guide" class="modal hidden" onclick="closeModal('modal-guide')">
+    <div class="modal-card guide-modal" onclick="event.stopPropagation()">
+      <button class="btn-close" onclick="closeModal('modal-guide')">✖</button>
+      <h2>👩‍🏫 Panduan Pemasangan, Google Spreadsheet & Penggunaan Guru</h2>
+      <div class="guide-scroll">
+        <h4>1. Panduan Pemasangan Aplikasi</h4>
+        <ul>
+          <li>Simpan file tunggal <code>index.html</code> (dan <code>Code.gs</code> untuk Apps Script).</li>
+          <li>Untuk penggunaan langsung di laptop/komputer kelas, klik dua kali file <code>index.html</code> untuk membukanya di Google Chrome, Edge, atau Safari.</li>
+          <li>Untuk diakses dari HP Android/iPhone/tablet siswa, unggah <code>index.html</code> ke layanan hosting statis gratis (seperti GitHub Pages, Netlify, atau Google Sites).</li>
+        </ul>
+
+        <h4>2. Panduan Menghubungkan Google Spreadsheet</h4>
+        <ol>
+          <li>Buka <strong>Google Drive</strong> dan buat <strong>Google Spreadsheet</strong> baru. Beri nama: <code>Laporan Hasil Belajar PAUD - Hewan di Sekitarku</code>.</li>
+          <li>Ubah nama lembar kerja (sheet) di bagian bawah menjadi <code>HasilBelajar</code>.</li>
+          <li>Atur hak akses Spreadsheet menjadi <strong>Dibatasi (Restricted)</strong> hanya untuk akun guru/sekolah agar privasi data anak terlindungi.</li>
+          <li>Klik menu <strong>Ekstensi (Extensions) &gt; Apps Script</strong>, hapus kode bawaan, lalu tempel seluruh kode dari <strong><code>Code.gs</code></strong>.</li>
+          <li>Klik ikon <strong>Simpan (💾)</strong>, lalu klik <strong>Terapkan (Deploy) &gt; Deployment baru (New deployment)</strong>.</li>
+          <li>Pilih jenis <strong>Aplikasi web (Web app)</strong>, atur <em>Jalankan sebagai</em>: <strong>Saya (Me)</strong> dan <em>Yang memiliki akses</em>: <strong>Siapa saja (Anyone)</strong>, lalu klik <strong>Terapkan</strong>.</li>
+          <li>Salin <strong>URL Web App</strong> yang muncul, buka menu <strong>Hasil Belajar</strong> di aplikasi ini, tempel URL tersebut, lalu klik <strong>Simpan URL</strong>.</li>
+          <li>Untuk menguji: centang persetujuan guru, klik <strong>SIMPAN HASIL BELAJAR</strong>, dan periksa baris baru di Google Spreadsheet Anda.</li>
+        </ol>
+
+        <h4>3. Panduan Penggunaan Aplikasi oleh Guru PAUD</h4>
+        <ul>
+          <li>Mulai kegiatan dengan apersepsi bersama anak menggunakan halaman pembuka dan tombol musik latar.</li>
+          <li>Ajak anak mengeksplorasi hewan berdasarkan lingkungan terdekat (rumah, kebun, peternakan, perairan) serta menirukan suara dan gerakannya untuk melatih motorik kasar.</li>
+          <li>Pada menu <strong>Hasil Belajar</strong>, kategori BSB, BSH, MB, dan BB otomatis disarankan dari skor, namun guru dapat menyesuaikan pilihan berdasarkan pengamatan sikap, interaksi, dan proses belajar anak.</li>
+          <li>Gunakan tombol <strong>Salin Laporan untuk Google Docs</strong> untuk menempelkan laporan deskriptif ke dokumen portofolio anak di Google Docs.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFIKASI BINTANG -->
+  <div id="star-toast" class="star-toast hidden">⭐ Hebat! Kamu mendapat Bintang! ⭐</div>
+
+  <script>
+    /* =====================================================================
+       DATA MATERI PEMBELAJARAN PAUD: HEWAN DI SEKITARKU (USIA 5-6 TAHUN)
+       ===================================================================== */
+    const ANIMALS_DB = [
+      // A. Hewan di Sekitar Rumah
+      { id: 'kucing', group: 'rumah', groupLabel: 'Hewan di Sekitar Rumah', name: 'Kucing', emoji: '🐱', traits: 'Berkaki empat, berbulu lembut, berkumis panjang, dan ekor panjang.', food: 'Makanan khusus kucing dan ikan', habitat: 'Rumah dan pekarangan', move: 'Berjalan, berlari, dan melompat ringan', benefit: 'Menjadi hewan kesayangan dan membantu mengendalikan tikus di rumah.', soundText: 'Meong... meong... meong!', freq: [520, 620, 480] },
+      { id: 'anjing', group: 'rumah', groupLabel: 'Hewan di Sekitar Rumah', name: 'Anjing', emoji: '🐶', traits: 'Berkaki empat, telinga terkulai atau tegak, penciuman dan pendengaran tajam.', food: 'Makanan khusus anjing dan daging', habitat: 'Rumah dan kandang halaman', move: 'Berjalan dan berlari cepat', benefit: 'Menjaga rumah dan menjadi sahabat bermain yang setia.', soundText: 'Guk... guk... guk!', freq: [260, 320, 240] },
+      { id: 'ayam', group: 'rumah', groupLabel: 'Hewan di Sekitar Rumah', name: 'Ayam', emoji: '🐔', traits: 'Berkaki dua, bersayap, berparuh runcing, dan memiliki jengger merah di kepala.', food: 'Biji-bijian, jagung, dan pakan ayam', habitat: 'Kandang dan pekarangan rumah', move: 'Berjalan dan mengepakkan sayap pendek', benefit: 'Menghasilkan telur dan daging yang bergizi untuk manusia.', soundText: 'Kukuruyuk... petok-petok!', freq: [480, 640, 520] },
+      { id: 'bebek', group: 'rumah', groupLabel: 'Hewan di Sekitar Rumah', name: 'Bebek', emoji: '🦆', traits: 'Paruh pipih lebar, leher agak panjang, dan kaki berselaput untuk berenang.', food: 'Biji-bijian, dedak, dan cacing kecil', habitat: 'Kandang dekat kolam atau sawah', move: 'Berjalan beriringan dan berenang di air', benefit: 'Menghasilkan telur bebek dan membantu memakan hama keong di sawah.', soundText: 'Kwek... kwek... kwek!', freq: [340, 390, 320] },
+      { id: 'burung', group: 'rumah', groupLabel: 'Hewan di Sekitar Rumah', name: 'Burung', emoji: '🐦', traits: 'Memiliki sepasang sayap, paruh, ekor, dan tubuh tertutup bulu.', food: 'Biji-bijian dan buah-buahan kecil', habitat: 'Sarang di atas pohon', move: 'Terbang di udara menggunakan sayap', benefit: 'Suara kicauannya merdu dan membantu menyebarkan biji tanaman.', soundText: 'Cuit... cuit... cuit!', freq: [920, 1120, 980] },
+      { id: 'kelinci', group: 'rumah', groupLabel: 'Hewan di Sekitar Rumah', name: 'Kelinci', emoji: '🐰', traits: 'Telinga panjang, bulu halus, gigi depan panjang, dan ekor pendek.', food: 'Rumput dan sayuran seperti wortel', habitat: 'Kandang bersih atau halaman berumput', move: 'Melompat menggunakan kaki belakang yang kuat', benefit: 'Hewan peliharaan yang lucu dan kotorannya dapat menjadi pupuk tanaman.', soundText: 'Cit... cit... kelinci melompat!', freq: [760, 840, 790] },
+
+      // B. Hewan di Lingkungan Kebun
+      { id: 'kupukupu', group: 'kebun', groupLabel: 'Hewan di Lingkungan Kebun', name: 'Kupu-kupu', emoji: '🦋', traits: 'Memiliki dua pasang sayap lebar berwarna-warni cantik dan antena.', food: 'Sari manis bunga (nektar)', habitat: 'Taman bunga dan kebun', move: 'Terbang mengepakkan sayap dengan indah', benefit: 'Membantu proses penyerbukan bunga agar tanaman berbuah.', soundText: 'Kepak... kepak lembut di taman.', freq: [680, 740, 700] },
+      { id: 'lebah', group: 'kebun', groupLabel: 'Hewan di Lingkungan Kebun', name: 'Lebah', emoji: '🐝', traits: 'Tubuh kecil bergaris kuning dan hitam, bersayap bening, dan berdengung.', food: 'Sari bunga (nektar) dan serbuk sari', habitat: 'Sarang lebah di dahan pohon', move: 'Terbang cepat dari satu bunga ke bunga lain', benefit: 'Menghasilkan madu manis yang menyehatkan dan membantu penyerbukan bunga.', soundText: 'Bzzzz... bzzzz... bzzzz!', freq: [410, 430, 410] },
+      { id: 'semut', group: 'kebun', groupLabel: 'Hewan di Lingkungan Kebun', name: 'Semut', emoji: '🐜', traits: 'Tubuh sangat kecil, berkaki enam, memiliki antena, dan hidup berkelompok.', food: 'Remah makanan manis dan biji kecil', habitat: 'Lubang tanah atau sela pohon di kebun', move: 'Merayap berbaris rapi bersama teman-temannya', benefit: 'Membersihkan sisa makanan di tanah dan menggemburkan tanah kebun.', soundText: 'Krik... semut berjalan berbaris.', freq: [820, 860, 820] },
+      { id: 'belalang', group: 'kebun', groupLabel: 'Hewan di Lingkungan Kebun', name: 'Belalang', emoji: '🦗', traits: 'Berwarna hijau atau cokelat, kaki belakang panjang untuk melompat, bersayap.', food: 'Daun-daun muda di kebun', habitat: 'Rerumputan dan tanaman kebun', move: 'Melompat jauh dan terbang pendek', benefit: 'Menjadi bagian dari keseimbangan alam di kebun.', soundText: 'Krik... krik... belalang melompat!', freq: [720, 780, 720] },
+      { id: 'capung', group: 'kebun', groupLabel: 'Hewan di Lingkungan Kebun', name: 'Capung', emoji: '🪰', traits: 'Tubuh ramping panjang, mata besar, dan empat sayap transparan yang kuat.', food: 'Nyamuk dan serangga kecil', habitat: 'Kebun dekat kolam atau sawah', move: 'Terbang lincah maju dan mundur', benefit: 'Membantu memakan nyamuk di sekitar rumah dan kebun.', soundText: 'Wusss... capung terbang lincah.', freq: [640, 690, 640] },
+      { id: 'cacing', group: 'kebun', groupLabel: 'Hewan di Lingkungan Kebun', name: 'Cacing', emoji: '🪱', traits: 'Tubuh panjang lunak beruas-ruas, tidak berkaki, dan kulit lembap.', food: 'Sisa daun kering dan bahan organik di tanah', habitat: 'Di dalam tanah kebun yang gembur', move: 'Merayap meliukkan tubuh di dalam tanah', benefit: 'Membantu menyuburkan tanah sehingga tanaman tumbuh subur.', soundText: 'Sssst... cacing menggali tanah.', freq: [250, 230, 210] },
+
+      // C. Hewan di Lingkungan Peternakan
+      { id: 'sapi', group: 'peternakan', groupLabel: 'Hewan di Lingkungan Peternakan', name: 'Sapi', emoji: '🐄', traits: 'Tubuh besar, berkaki empat, bertanduk kecil, dan berekor panjang.', food: 'Rumput segar dan dedaunan', habitat: 'Kandang ternak dan padang rumput', move: 'Berjalan tenang dengan empat kaki', benefit: 'Menghasilkan susu segar dan daging untuk kesehatan manusia.', soundText: 'Mooo... mooo!', freq: [155, 135, 125] },
+      { id: 'kambing', group: 'peternakan', groupLabel: 'Hewan di Lingkungan Peternakan', name: 'Kambing', emoji: '🐐', traits: 'Berkaki empat, bertanduk, berjanggut kecil, dan ekor pendek ke atas.', food: 'Rumput dan dedaunan hijau', habitat: 'Kandang panggung peternakan', move: 'Berjalan dan memanjat tempat berbatu', benefit: 'Menghasilkan susu kambing, daging, dan pupuk kandang.', soundText: 'Mbek... mbek... mbek!', freq: [310, 350, 290] },
+      { id: 'domba', group: 'peternakan', groupLabel: 'Hewan di Lingkungan Peternakan', name: 'Domba', emoji: '🐑', traits: 'Memiliki bulu tebal keriting berwarna putih seperti kapas.', food: 'Rumput hijau', habitat: 'Padang rumput dan kandang peternakan', move: 'Berjalan berkelompok di padang rumput', benefit: 'Bulu domba (wol) dapat dibuat menjadi benang dan baju hangat.', soundText: 'Baaa... mbeee!', freq: [290, 330, 280] },
+      { id: 'kuda', group: 'peternakan', groupLabel: 'Hewan di Lingkungan Peternakan', name: 'Kuda', emoji: '🐎', traits: 'Tubuh gagah tinggi, kaki kuat berkuku keras, dan rambut tengkuk panjang.', food: 'Rumput segar dan biji-bijian', habitat: 'Kandang kuda dan padang rumput luas', move: 'Berlari sangat cepat dan gagah', benefit: 'Membantu transportasi (delman) dan olahraga berkuda.', soundText: 'Hiiiihaaa... meringkik!', freq: [580, 760, 520] },
+      { id: 'kerbau', group: 'peternakan', groupLabel: 'Hewan di Lingkungan Peternakan', name: 'Kerbau', emoji: '🐃', traits: 'Tubuh besar berwarna abu-abu gelap dan tanduk melengkung lebar.', food: 'Rumput dan jerami padi', habitat: 'Kandang ternak dan area sawah', move: 'Berjalan kuat di tanah berlumpur', benefit: 'Membantu petani membajak tanah sawah sebelum menanam padi.', soundText: 'Nguuuuk... lenguhan kerbau!', freq: [140, 120, 110] },
+
+      // D. Hewan di Lingkungan Perairan
+      { id: 'ikan', group: 'perairan', groupLabel: 'Hewan di Lingkungan Perairan', name: 'Ikan', emoji: '🐟', traits: 'Tubuh bersisik, memiliki sirip dan ekor, serta bernapas dengan insang.', food: 'Pakan ikan sesuai jenisnya dan cacing kecil', habitat: 'Air (Kolam, sungai, akuarium, atau laut)', move: 'Berenang lincah menggunakan sirip dan ekor', benefit: 'Menjadi lauk makanan bergizi tinggi yang baik untuk kecerdasan otak.', soundText: 'Blub... blub... blub!', freq: [440, 540, 620] },
+      { id: 'katak', group: 'perairan', groupLabel: 'Hewan di Lingkungan Perairan', name: 'Katak', emoji: '🐸', traits: 'Kulit licin lembap, mata menonjol, dan kaki belakang panjang berselaput.', food: 'Nyamuk dan serangga kecil', habitat: 'Kolam, sawah, dan tepi sungai', move: 'Melompat tinggi di darat dan berenang di air', benefit: 'Membantu mengurangi jumlah nyamuk di lingkungan sekitar.', soundText: 'Krok... krok... kung-kong!', freq: [210, 270, 200] },
+      { id: 'keong', group: 'perairan', groupLabel: 'Hewan di Lingkungan Perairan', name: 'Keong', emoji: '🐌', traits: 'Memiliki cangkang keras melingkar di punggung dan tubuh lunak.', food: 'Lumut dan daun tanaman air', habitat: 'Sawah, kolam, dan tepi sungai', move: 'Merayap perlahan menggunakan perutnya', benefit: 'Membantu memakan lumut di perairan.', soundText: 'Sssst... keong merayap pelan.', freq: [280, 260, 250] },
+      { id: 'udang', group: 'perairan', groupLabel: 'Hewan di Lingkungan Perairan', name: 'Udang', emoji: '🦐', traits: 'Tubuh beruas-ruas, memiliki sungut panjang, dan banyak kaki kecil.', food: 'Plankton dan tumbuhan air kecil', habitat: 'Sungai, tambak, dan laut', move: 'Berenang mundur dan merayap di dasar air', benefit: 'Sumber makanan sehat yang kaya protein dan kalsium.', soundText: 'Kecipak... udang berenang di air.', freq: [510, 560, 510] }
+    ];
+
+    const HABITATS_SHOWCASE = [
+      { emoji: '🏡', name: 'Rumah & Sekitar', desc: 'Tempat tinggal kucing dan anjing peliharaan.' },
+      { emoji: '🛖', name: 'Kandang', desc: 'Rumah buatan yang aman untuk ayam, sapi, dan kambing.' },
+      { emoji: '🌳', name: 'Pohon', desc: 'Tempat burung membuat sarang tinggi di dahan.' },
+      { emoji: '🌻', name: 'Kebun', desc: 'Taman bunga tempat kupu-kupu dan lebah mencari sari bunga.' },
+      { emoji: '🌾', name: 'Sawah', desc: 'Tempat kerbau, bebek, dan katak mencari makan.' },
+      { emoji: '🏞️', name: 'Sungai', desc: 'Aliran air tawar tempat hidup ikan dan udang.' },
+      { emoji: '⛲', name: 'Kolam', desc: 'Air tenang tempat ikan dan katak berenang.' },
+      { emoji: '🌊', name: 'Laut', desc: 'Perairan luas tempat hidup berbagai ikan laut dan udang.' }
+    ];
+
+    const HABITAT_MATCH_PAIRS = [
+      { id: 'burung', name: 'Burung', emoji: '🐦', targetEmoji: '🌳', targetName: 'Pohon / Sarang' },
+      { id: 'ikan', name: 'Ikan', emoji: '🐟', targetEmoji: '💧', targetName: 'Air (Kolam/Sungai)' },
+      { id: 'ayam', name: 'Ayam', emoji: '🐔', targetEmoji: '🛖', targetName: 'Kandang / Pekarangan' },
+      { id: 'kupukupu', name: 'Kupu-kupu', emoji: '🦋', targetEmoji: '🌻', targetName: 'Taman / Kebun' },
+      { id: 'sapi', name: 'Sapi', emoji: '🐄', targetEmoji: '🌾', targetName: 'Padang Rumput / Peternakan' }
+    ];
+
+    const FOOD_MATCH_PAIRS = [
+      { id: 'kelinci', name: 'Kelinci', emoji: '🐰', targetEmoji: '🥕', targetName: 'Rumput & Sayuran' },
+      { id: 'sapi', name: 'Sapi', emoji: '🐄', targetEmoji: '🌿', targetName: 'Rumput Segar' },
+      { id: 'ayam', name: 'Ayam', emoji: '🐔', targetEmoji: '🌽', targetName: 'Biji-bijian & Pakan' },
+      { id: 'kucing', name: 'Kucing', emoji: '🐱', targetEmoji: '🐟', targetName: 'Makanan Khusus Kucing' },
+      { id: 'ikan', name: 'Ikan', emoji: '🐟', targetEmoji: '🫧', targetName: 'Pakan Ikan' }
+    ];
+
+    const MOVEMENTS_LIST = [
+      { emoji: '🐰', title: 'Kelinci Melompat', instruction: 'Ayo tekuk lututmu dan melompat-lompat kecil seperti kelinci yang lincah!' },
+      { emoji: '🐦', title: 'Burung Terbang', instruction: 'Rentangkan kedua tanganmu ke samping dan kepakkan seperti burung terbang di langit!' },
+      { emoji: '🦆', title: 'Bebek Berjalan', instruction: 'Letakkan tangan di pinggang dan berjalan bergoyang ke kiri dan ke kanan seperti bebek!' },
+      { emoji: '🦋', title: 'Kupu-kupu Mengepak', instruction: 'Gerakkan kedua lenganmu naik turun dengan lembut seperti kupu-kupu di taman bunga!' },
+      { emoji: '🐸', title: 'Katak Melompat', instruction: 'Jongkok perlahan lalu melompat ke depan sambil bersuara krok-krok seperti katak!' }
+    ];
+
+    const BENEFITS_LIST = [
+      { emoji: '🐄🥛', title: 'Sapi Menghasilkan Susu', story: 'Sapi makan rumput hijau setiap hari dan menghasilkan susu segar yang membuat tulang anak-anak kuat.' },
+      { emoji: '🐔🥚', title: 'Ayam Menghasilkan Telur', story: 'Ayam yang dirawat di kandang menghasilkan telur bergizi untuk sarapan sehat setiap pagi.' },
+      { emoji: '🐝🍯', title: 'Lebah Menghasilkan Madu', story: 'Lebah membantu penyerbukan bunga di kebun dan menghasilkan madu manis yang menyehatkan tubuh.' },
+      { emoji: '🐱🐭', title: 'Kucing Mengendalikan Tikus', story: 'Kucing yang dipelihara di rumah membantu menjaga rumah agar tidak diganggu tikus.' },
+      { emoji: '🪱🌱', title: 'Cacing Menyuburkan Tanah', story: 'Cacing menggali lubang kecil di dalam tanah sehingga udara dan air masuk membuat tanaman kebun subur.' },
+      { emoji: '🦋🌺', title: 'Kupu-kupu Penyerbuk Bunga', story: 'Kupu-kupu hinggap dari satu bunga ke bunga lain membantu bunga tumbuh menjadi buah.' }
+    ];
+
+    const BENI_STORY_PAGES = [
+      {
+        art: '👦🏻👩🏻🏡🐱💤',
+        text: 'Pagi hari yang cerah, Beni berjalan-jalan bersama Ibu di sekitar rumah. Di teras rumah, Beni melihat seekor kucing sedang tidur pulas di keranjangnya.',
+        q: 'Apa yang dilakukan Beni agar tidak mengganggu kucing yang sedang tidur?',
+        opts: [
+          { text: '🤫 Berjalan pelan dan tidak berisik', ok: true },
+          { text: '📢 Berteriak membangunkan kucing', ok: false }
+        ]
+      },
+      {
+        art: '👦🏻🐔🌽🏡',
+        text: 'Di halaman samping, Beni melihat ayam-ayam sedang mematuk biji-bijian mencari makan. Ibu menjelaskan bahwa ayam menghasilkan telur untuk kita makan.',
+        q: 'Apa manfaat ayam bagi manusia yang dijelaskan Ibu?',
+        opts: [
+          { text: '🥚 Menghasilkan telur yang bergizi', ok: true },
+          { text: '🍯 Menghasilkan madu', ok: false }
+        ]
+      },
+      {
+        art: '👦🏻🌳🐦🎶',
+        text: 'Beni mendongak ke atas pohon mangga dan melihat burung kecil bertengger sambil berkicau merdu. Burung tinggal di sarang yang dibuatnya di dahan pohon.',
+        q: 'Di manakah tempat tinggal burung tersebut?',
+        opts: [
+          { text: '🌳 Di sarang di atas pohon', ok: true },
+          { text: '💧 Di dalam air kolam', ok: false }
+        ]
+      },
+      {
+        art: '👦🏻🌻🦋✨',
+        text: 'Di taman bunga Ibu, seekor kupu-kupu bersayap indah terbang hinggap di atas bunga. Kupu-kupu membantu penyerbukan bunga agar tanaman tumbuh subur.',
+        q: 'Apa makanan kupu-kupu di taman bunga?',
+        opts: [
+          { text: '🌸 Sari manis bunga (nektar)', ok: true },
+          { text: '🐟 Ikan asin', ok: false }
+        ]
+      },
+      {
+        art: '👦🏻⛲🐟🫧',
+        text: 'Di dekat taman ada kolam kecil. Beni melihat ikan-ikan berwarna oranye berenang lincah menggunakan sirip dan ekornya di dalam air yang jernih.',
+        q: 'Di manakah tempat hidup ikan?',
+        opts: [
+          { text: '💧 Di dalam air kolam', ok: true },
+          { text: '🌳 Di atas dahan pohon', ok: false }
+        ]
+      },
+      {
+        art: '👦🏻👩🏻🐜🍞🌿',
+        text: 'Sebelum masuk rumah, Beni melihat barisan semut kecil berjalan rapi membawa remah makanan menuju sarangnya di tanah. Beni senang mengenal hewan di sekitar rumah!',
+        q: 'Bagaimana sikap kita terhadap hewan-hewan di sekitar rumah?',
+        opts: [
+          { text: '💖 Menyayangi dan menjaga lingkungan mereka', ok: true },
+          { text: '🚫 Mengganggu dan menyakiti hewan', ok: false }
+        ]
+      }
+    ];
+
+    const CARE_TIPS = [
+      { emoji: '🥣', title: 'Memberi Makan', desc: 'Memberikan makanan sesuai kebutuhan dan jenis hewannya.' },
+      { emoji: '💧', title: 'Memberi Air Minum', desc: 'Menyediakan air minum yang bersih setiap hari.' },
+      { emoji: '🤗', title: 'Tidak Menyakiti Hewan', desc: 'Mengelus dengan lembut dan tidak memukul atau menarik ekornya.' },
+      { emoji: '🧹', title: 'Menjaga Kebersihan Kandang', desc: 'Membersihkan tempat tinggal hewan agar selalu sehat.' },
+      { emoji: '🐝', title: 'Tidak Mengganggu Hewan Liar', desc: 'Tidak melempar sarang lebah atau sarang burung di pohon.' },
+      { emoji: '👀', title: 'Mengamati dengan Aman', desc: 'Melihat hewan dari jarak aman bersama guru atau orang tua.' },
+      { emoji: '🩺', title: 'Menolong Bersama Orang Dewasa', desc: 'Meminta bantuan ayah, ibu, atau guru saat melihat hewan sakit.' }
+    ];
+
+    const CARE_GAME_ROUNDS = [
+      {
+        good: { emoji: '👧🏻🥣🐱', text: 'Memberi makan dan air minum untuk kucing' },
+        bad: { emoji: '🦶🐶😢', text: 'Menendang atau menyakiti hewan' }
+      },
+      {
+        good: { emoji: '🧹🛖✨', text: 'Membersihkan kandang ayam agar bersih' },
+        bad: { emoji: '🪨🐝😱', text: 'Melempari sarang lebah di pohon' }
+      },
+      {
+        good: { emoji: '👨🏻👦🏻🩺🐦', text: 'Menolong burung terluka bersama ayah' },
+        bad: { emoji: '✋〰️🐱😿', text: 'Menarik ekor kucing dengan kasar' }
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      { q: '1. Hewan apakah yang suka mengeong?', emoji: '🐱', opts: [{ e: '🐱', t: 'Kucing' }, { e: '🐔', t: 'Ayam' }, { e: '🐟', t: 'Ikan' }], ans: 'Kucing' },
+      { q: '2. Hewan apakah yang menghasilkan telur?', emoji: '🥚', opts: [{ e: '🐔', t: 'Ayam' }, { e: '🐱', t: 'Kucing' }, { e: '🦋', t: 'Kupu-kupu' }], ans: 'Ayam' },
+      { q: '3. Di manakah ikan hidup?', emoji: '🐟', opts: [{ e: '💧', t: 'Di dalam air' }, { e: '🌳', t: 'Di atas pohon' }, { e: '🛖', t: 'Di kandang kering' }], ans: 'Di dalam air' },
+      { q: '4. Apa makanan sapi?', emoji: '🐄', opts: [{ e: '🌿', t: 'Rumput segar' }, { e: '🐟', t: 'Ikan' }, { e: '🍬', t: 'Permen' }], ans: 'Rumput segar' },
+      { q: '5. Hewan apakah yang dapat terbang di kebun?', emoji: '🌻', opts: [{ e: '🦋', t: 'Kupu-kupu' }, { e: '🐟', t: 'Ikan' }, { e: '🐄', t: 'Sapi' }], ans: 'Kupu-kupu' },
+      { q: '6. Hewan apakah yang menghasilkan susu segar?', emoji: '🥛', opts: [{ e: '🐄', t: 'Sapi' }, { e: '🐜', t: 'Semut' }, { e: '🐸', t: 'Katak' }], ans: 'Sapi' },
+      { q: '7. Bagaimana cara bergerak kelinci?', emoji: '🐰', opts: [{ e: '🦘', t: 'Melompat' }, { e: '🏊', t: 'Berenang di laut' }, { e: '🦅', t: 'Terbang tinggi' }], ans: 'Melompat' },
+      { q: '8. Apa manfaat lebah bagi manusia?', emoji: '🐝', opts: [{ e: '🍯', t: 'Menghasilkan madu' }, { e: '🥚', t: 'Menghasilkan telur' }, { e: '🧶', t: 'Menghasilkan wol' }], ans: 'Menghasilkan madu' },
+      { q: '9. Hewan apakah yang membantu menyuburkan tanah kebun?', emoji: '🌱', opts: [{ e: '🪱', t: 'Cacing' }, { e: '🐟', t: 'Ikan' }, { e: '🐦', t: 'Burung' }], ans: 'Cacing' },
+      { q: '10. Bagaimana cara menyayangi hewan peliharaan?', emoji: '💖', opts: [{ e: '🥣', t: 'Memberi makan & tidak menyakiti' }, { e: '🪨', t: 'Melempari batu' }, { e: '🚫', t: 'Membiarkan kelaparan' }], ans: 'Memberi makan & tidak menyakiti' }
+    ];
+
+    /* =====================================================================
+       STATE APLIKASI
+       ===================================================================== */
+    const state = {
+      childName: 'Petualang Cilik',
+      points: 0,
+      stars: 0,
+      gamesDoneSet: new Set(),
+      correctCount: 0,
+      lastActivityType: 'Eksplorasi Hewan di Sekitarku',
+      lastGameName: 'Petualangan Umum',
+      musicOn: false,
+      selectedAnimal: null,
+      selectedDragId: null,
+      soundQuizTarget: null,
+      storyIndex: 0,
+      careRound: 0,
+      quizIdx: 0,
+      quizPoints: 0,
+      quizRight: 0
+    };
+
+    let audioCtx = null;
+    let musicLoop = null;
+
+    /* =====================================================================
+       AUDIO ENGINE (NARASI BAHASA INDONESIA, SUARA HEWAN, TEPUK TANGAN)
+       ===================================================================== */
+    function initAudioContext() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function speak(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'id-ID';
+        u.rate = 0.92;
+        u.pitch = 1.12;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function playMelody(freqs, step = 0.2) {
+      initAudioContext();
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(f, audioCtx.currentTime + idx * step);
+        gain.gain.setValueAtTime(0.18, audioCtx.currentTime + idx * step);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (idx + 1) * step);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + idx * step);
+        osc.stop(audioCtx.currentTime + (idx + 1) * step);
+      });
+    }
+
+    function playSuccessReward(gameLabel = '') {
+      initAudioContext();
+      playMelody([523.25, 659.25, 783.99, 1046.5], 0.13);
+
+      // Efek tepuk tangan
+      for (let i = 0; i < 8; i++) {
+        const start = audioCtx.currentTime + i * 0.09;
+        const size = audioCtx.sampleRate * 0.06;
+        const buf = audioCtx.createBuffer(1, size, audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let j = 0; j < size; j++) {
+          data[j] = (Math.random() * 2 - 1) * Math.exp(-j / (size * 0.4));
+        }
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1200;
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.24, start);
+        g.gain.exponentialRampToValueAtTime(0.01, start + 0.06);
+        src.connect(filter);
+        filter.connect(g);
+        g.connect(audioCtx.destination);
+        src.start(start);
+      }
+
+      state.points += 10;
+      state.stars += 1;
+      state.correctCount += 1;
+      if (gameLabel) {
+        state.gamesDoneSet.add(gameLabel);
+        state.lastGameName = gameLabel;
+      }
+      document.getElementById('nav-points').textContent = state.points;
+      document.getElementById('nav-stars').textContent = state.stars;
+
+      const toast = document.getElementById('star-toast');
+      toast.classList.remove('hidden');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toast.classList.add('hidden'), 1800);
+    }
+
+    function playGentleError() {
+      playMelody([330, 290], 0.18);
+    }
+
+    function toggleMusic() {
+      initAudioContext();
+      state.musicOn = !state.musicOn;
+      const btnW = document.getElementById('btn-music-welcome');
+      const btnT = document.getElementById('btn-music-top');
+
+      if (state.musicOn) {
+        btnW.textContent = '🎵 Musik Pembuka: NYALA';
+        btnT.textContent = '🔊';
+        const notes = [261.63, 329.63, 392.0, 523.25, 392.0, 329.63, 293.66, 392.0];
+        let step = 0;
+        musicLoop = setInterval(() => {
+          if (!state.musicOn) return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.38);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.38);
+          step++;
+        }, 540);
+      } else {
+        btnW.textContent = '🎵 Musik Pembuka: MATI';
+        btnT.textContent = '🎵';
+        clearInterval(musicLoop);
+      }
+    }
+
+    /* =====================================================================
+       NAVIGASI ANTAR HALAMAN
+       ===================================================================== */
+    function startAdventure() {
+      initAudioContext();
+      const nameVal = document.getElementById('child-name-input').value.trim();
+      state.childName = nameVal || 'Petualang Cilik';
+      document.getElementById('nav-child-name').textContent = state.childName;
+      document.getElementById('top-bar').classList.remove('hidden');
+      speak(`Halo teman-teman! Halo ${state.childName}! Ayo kita mengenal hewan yang ada di sekitar kita!`);
+      goHome();
+    }
+
+    function goHome() {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-home').classList.add('active');
+    }
+
+    function navigate(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+
+      if (screenId === 'screen-mengenal') {
+        state.lastActivityType = 'Mengenal Hewan di Sekitarku';
+        renderAnimalGroup('rumah', document.querySelector('#screen-mengenal .tab-btn'));
+        speak('Pilih kelompok lingkungan hewan, lalu sentuh gambar hewan untuk mengenal ciri dan manfaatnya.');
+      } else if (screenId === 'screen-habitat') {
+        state.lastActivityType = 'Habitat Hewan';
+        renderHabitatShowcase();
+        initHabitatMatch();
+        speak('Ayo kenali berbagai tempat tinggal hewan dan antarkan hewan pulang ke habitatnya.');
+      } else if (screenId === 'screen-makanan') {
+        state.lastActivityType = 'Makanan Hewan';
+        initFoodMatch();
+        speak('Ayo pasangkan hewan dengan makanan kesukaannya.');
+      } else if (screenId === 'screen-suara-gerak') {
+        state.lastActivityType = 'Suara dan Gerakan Hewan';
+        nextSoundChallenge();
+        renderMovements();
+        speak('Dengarkan suara hewan dan tebak gambarnya, lalu tirukan gerakan hewan.');
+      } else if (screenId === 'screen-manfaat') {
+        state.lastActivityType = 'Manfaat Hewan';
+        renderBenefits();
+        speak('Sentuh setiap kartu untuk mendengar manfaat hewan bagi kehidupan kita.');
+      } else if (screenId === 'screen-permainan') {
+        state.lastActivityType = 'Permainan Interaktif';
+        startMiniGame(1, document.querySelector('#screen-permainan .tab-btn'));
+      } else if (screenId === 'screen-cerita') {
+        state.lastActivityType = 'Cerita Bergambar Beni';
+        state.storyIndex = 0;
+        renderStory();
+      } else if (screenId === 'screen-sayang') {
+        state.lastActivityType = 'Aku Sayang Hewan';
+        renderCareTips();
+        nextCareGameRound();
+        speak('Ayo belajar cara menyayangi hewan dan pilih perilaku yang benar.');
+      } else if (screenId === 'screen-kuis') {
+        state.lastActivityType = 'Kuis Evaluasi';
+        startQuiz();
+      } else if (screenId === 'screen-hasil') {
+        renderReport();
+      }
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    /* =====================================================================
+       2. MENU MENGENAL HEWAN DI SEKITARKU
+       ===================================================================== */
+    function renderAnimalGroup(groupKey, btnEl) {
+      document.querySelectorAll('#screen-mengenal .tab-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const grid = document.getElementById('animal-cards-grid');
+      grid.innerHTML = '';
+
+      ANIMALS_DB.filter(a => a.group === groupKey).forEach(animal => {
+        const card = document.createElement('div');
+        card.className = 'animal-card';
+        card.innerHTML = `<span class="big-emoji">${animal.emoji}</span><h3>${animal.name}</h3>`;
+        card.onclick = () => {
+          state.selectedAnimal = animal;
+          document.getElementById('md-emoji').textContent = animal.emoji;
+          document.getElementById('md-name').textContent = animal.name;
+          document.getElementById('md-group').textContent = animal.groupLabel;
+          document.getElementById('md-traits').textContent = animal.traits;
+          document.getElementById('md-food').textContent = animal.food;
+          document.getElementById('md-habitat').textContent = animal.habitat;
+          document.getElementById('md-move').textContent = animal.move;
+          document.getElementById('md-benefit').textContent = animal.benefit;
+          openModal('modal-animal');
+          speakSelectedAnimal();
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    function speakSelectedAnimal() {
+      const a = state.selectedAnimal;
+      if (!a) return;
+      speak(`Ini adalah ${a.name}, ${a.groupLabel}. Ciri-cirinya: ${a.traits} Makanannya ${a.food}. Tempat hidupnya di ${a.habitat}. Cara bergeraknya ${a.move}. Manfaatnya: ${a.benefit}`);
+    }
+
+    function playSelectedAnimalSound() {
+      const a = state.selectedAnimal;
+      if (!a) return;
+      playMelody(a.freq, 0.22);
+      setTimeout(() => speak(a.soundText), 480);
+    }
+
+    /* =====================================================================
+       3 & 4. HABITAT HEWAN & MAKANAN HEWAN (DRAG & TAP)
+       ===================================================================== */
+    function renderHabitatShowcase() {
+      const box = document.getElementById('habitat-info-list');
+      box.innerHTML = '';
+      HABITATS_SHOWCASE.forEach(h => {
+        const div = document.createElement('div');
+        div.className = 'hab-badge-card';
+        div.innerHTML = `<span>${h.emoji}</span><strong>${h.name}</strong>`;
+        div.onclick = () => speak(`${h.name}. ${h.desc}`);
+        box.appendChild(div);
+      });
+    }
+
+    function buildMatchingGame(pairs, srcId, tgtId, fbId, gameTitle) {
+      const srcBox = document.getElementById(srcId);
+      const tgtBox = document.getElementById(tgtId);
+      const fb = document.getElementById(fbId);
+
+      srcBox.innerHTML = '';
+      tgtBox.innerHTML = '';
+      fb.className = 'feedback-banner';
+      state.selectedDragId = null;
+      let solved = 0;
+
+      [...pairs].sort(() => Math.random() - 0.5).forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'drag-card';
+        el.id = `${srcId}-${item.id}`;
+        el.draggable = true;
+        el.innerHTML = `<span>${item.emoji}</span>${item.name}`;
+
+        el.addEventListener('dragstart', e => {
+          e.dataTransfer.setData('text/plain', item.id);
+          state.selectedDragId = item.id;
+        });
+
+        el.addEventListener('click', () => {
+          document.querySelectorAll(`#${srcId} .drag-card`).forEach(c => c.classList.remove('selected'));
+          el.classList.add('selected');
+          state.selectedDragId = item.id;
+          speak(item.name);
+        });
+
+        srcBox.appendChild(el);
+      });
+
+      [...pairs].sort(() => Math.random() - 0.5).forEach(target => {
+        const zone = document.createElement('div');
+        zone.className = 'drop-card';
+        zone.innerHTML = `<span>${target.targetEmoji}</span><strong>${target.targetName}</strong>`;
+
+        const handleDrop = id => {
+          if (!id || zone.classList.contains('done')) return;
+          if (id === target.id) {
+            zone.classList.add('done');
+            zone.innerHTML = `<span>${target.emoji} ✅ ${target.targetEmoji}</span><strong>${target.name} → ${target.targetName}</strong>`;
+            const sEl = document.getElementById(`${srcId}-${id}`);
+            if (sEl) {
+              sEl.classList.remove('selected');
+              sEl.classList.add('done');
+            }
+            state.selectedDragId = null;
+            solved++;
+            playSuccessReward(gameTitle);
+            fb.className = 'feedback-banner ok';
+            fb.textContent = solved === pairs.length
+              ? '🌟 Wah, hebat! Kamu benar! Semua berhasil dipasangkan!'
+              : '🎉 Wah, hebat! Kamu benar!';
+            speak('Wah, hebat! Kamu benar!');
+          } else {
+            playGentleError();
+            fb.className = 'feedback-banner warn';
+            fb.textContent = '💪 Ayo coba lagi, teman!';
+            speak('Ayo coba lagi, teman!');
+          }
+        };
+
+        zone.addEventListener('dragover', e => e.preventDefault());
+        zone.addEventListener('drop', e => {
+          e.preventDefault();
+          handleDrop(e.dataTransfer.getData('text/plain') || state.selectedDragId);
+        });
+        zone.addEventListener('click', () => handleDrop(state.selectedDragId));
+
+        tgtBox.appendChild(zone);
+      });
+    }
+
+    function initHabitatMatch() {
+      buildMatchingGame(HABITAT_MATCH_PAIRS, 'hab-sources', 'hab-targets', 'hab-feedback', 'Cocokkan Habitat Hewan');
+    }
+
+    function initFoodMatch() {
+      buildMatchingGame(FOOD_MATCH_PAIRS, 'food-sources', 'food-targets', 'food-feedback', 'Cocokkan Makanan Hewan');
+    }
+
+    /* =====================================================================
+       5. MENU SUARA DAN GERAKAN HEWAN
+       ===================================================================== */
+    function switchSoundMoveTab(tab, btnEl) {
+      document.querySelectorAll('#screen-suara-gerak .tab-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('panel-suara').classList.toggle('hidden', tab !== 'suara');
+      document.getElementById('panel-gerakan').classList.toggle('hidden', tab !== 'gerakan');
+    }
+
+    function nextSoundChallenge() {
+      const fb = document.getElementById('sound-feedback');
+      fb.className = 'feedback-banner';
+      fb.textContent = 'Dengarkan suaranya lalu pilih gambar hewan yang sesuai!';
+
+      const soundAnimals = ANIMALS_DB.filter(a => ['kucing', 'ayam', 'bebek', 'sapi', 'kambing', 'burung'].includes(a.id));
+      const pool = [...soundAnimals].sort(() => Math.random() - 0.5).slice(0, 3);
+      state.soundQuizTarget = pool[Math.floor(Math.random() * pool.length)];
+
+      const box = document.getElementById('sound-choices');
+      box.innerHTML = '';
+      pool.forEach(a => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-tile';
+        btn.innerHTML = `<div style="font-size:3rem;">${a.emoji}</div><strong>${a.name}</strong>`;
+        btn.onclick = () => {
+          if (a.id === state.soundQuizTarget.id) {
+            btn.classList.add('correct');
+            playSuccessReward('Tebak Suara Hewan');
+            fb.className = 'feedback-banner ok';
+            fb.textContent = `🎉 Wah, hebat! Kamu benar! Itu suara ${a.name}.`;
+            speak(`Wah, hebat! Kamu benar! Itu suara ${a.name}.`);
+          } else {
+            btn.classList.add('wrong');
+            playGentleError();
+            fb.className = 'feedback-banner warn';
+            fb.textContent = '💪 Ayo coba lagi, teman!';
+            speak('Ayo coba lagi, teman!');
+          }
+        };
+        box.appendChild(btn);
+      });
+
+      playCurrentSoundQuiz();
+    }
+
+    function playCurrentSoundQuiz() {
+      if (!state.soundQuizTarget) return;
+      playMelody(state.soundQuizTarget.freq, 0.24);
+      setTimeout(() => speak(state.soundQuizTarget.soundText), 520);
+    }
+
+    function renderMovements() {
+      const grid = document.getElementById('movement-grid');
+      grid.innerHTML = '';
+      MOVEMENTS_LIST.forEach(m => {
+        const card = document.createElement('div');
+        card.className = 'info-tile';
+        card.innerHTML = `<span class="big-emoji">${m.emoji}</span><h4>${m.title}</h4><p>${m.instruction}</p>`;
+        card.onclick = () => {
+          speak(`${m.title}. ${m.instruction}`);
+          state.gamesDoneSet.add('Menirukan Gerakan Hewan');
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    /* =====================================================================
+       6. MENU MANFAAT HEWAN
+       ===================================================================== */
+    function renderBenefits() {
+      const grid = document.getElementById('benefits-grid');
+      grid.innerHTML = '';
+      BENEFITS_LIST.forEach(b => {
+        const card = document.createElement('div');
+        card.className = 'info-tile';
+        card.innerHTML = `<span class="big-emoji">${b.emoji}</span><h4>${b.title}</h4><p>${b.story}</p>`;
+        card.onclick = () => speak(`${b.title}. ${b.story}`);
+        grid.appendChild(card);
+      });
+    }
+
+    /* =====================================================================
+       7. MENU PERMAINAN INTERAKTIF (5 PERMAINAN EDUKATIF)
+       ===================================================================== */
+    function startMiniGame(num, btnEl) {
+      document.querySelectorAll('#screen-permainan .tab-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const area = document.getElementById('minigame-area');
+
+      const sample = [...ANIMALS_DB].sort(() => Math.random() - 0.5).slice(0, 3);
+      const target = sample[Math.floor(Math.random() * sample.length)];
+
+      if (num === 1) {
+        speak('Permainan 1: Tebak Nama Hewan. Siapakah nama hewan ini?');
+        area.innerHTML = `
+          <h3>Permainan 1: Tebak Nama Hewan</h3>
+          <div style="font-size:5.2rem; margin:10px 0;">${target.emoji}</div>
+          <div class="options-grid-3" id="mg-opts"></div>
+          <div id="mg-fb" class="feedback-banner">Pilih nama hewan pada gambar di atas!</div>
+          <button class="btn-secondary" onclick="startMiniGame(1, null)">➡️ Gambar Lainnya</button>
+        `;
+        sample.forEach(item => {
+          const b = document.createElement('button');
+          b.className = 'choice-tile';
+          b.innerHTML = `<strong>${item.name}</strong>`;
+          b.onclick = () => evaluateMiniGame(item.id === target.id, b, 'Permainan 1: Tebak Nama Hewan');
+          document.getElementById('mg-opts').appendChild(b);
+        });
+      } else if (num === 2) {
+        speak(`Permainan 2: Cocokkan Hewan dan Makanannya. Apa makanan ${target.name}?`);
+        area.innerHTML = `
+          <h3>Permainan 2: Apa Makanan ${target.name}?</h3>
+          <div style="font-size:5rem; margin:10px 0;">${target.emoji}</div>
+          <div class="options-grid-3" id="mg-opts"></div>
+          <div id="mg-fb" class="feedback-banner">Pilih makanan yang sesuai untuk ${target.name}!</div>
+          <button class="btn-secondary" onclick="startMiniGame(2, null)">➡️ Soal Berikutnya</button>
+        `;
+        sample.forEach(item => {
+          const b = document.createElement('button');
+          b.className = 'choice-tile';
+          b.innerHTML = `<strong>${item.food}</strong>`;
+          b.onclick = () => evaluateMiniGame(item.id === target.id, b, 'Permainan 2: Cocok Makanan');
+          document.getElementById('mg-opts').appendChild(b);
+        });
+      } else if (num === 3) {
+        speak(`Permainan 3: Cocokkan Hewan dan Tempat Tinggalnya. Di mana tempat tinggal ${target.name}?`);
+        area.innerHTML = `
+          <h3>Permainan 3: Di Mana Tempat Tinggal ${target.name}?</h3>
+          <div style="font-size:5rem; margin:10px 0;">${target.emoji}</div>
+          <div class="options-grid-3" id="mg-opts"></div>
+          <div id="mg-fb" class="feedback-banner">Pilih habitat yang benar!</div>
+          <button class="btn-secondary" onclick="startMiniGame(3, null)">➡️ Soal Berikutnya</button>
+        `;
+        sample.forEach(item => {
+          const b = document.createElement('button');
+          b.className = 'choice-tile';
+          b.innerHTML = `<strong>${item.habitat}</strong>`;
+          b.onclick = () => evaluateMiniGame(item.id === target.id, b, 'Permainan 3: Cocok Habitat');
+          document.getElementById('mg-opts').appendChild(b);
+        });
+      } else if (num === 4) {
+        state.soundQuizTarget = target;
+        area.innerHTML = `
+          <h3>Permainan 4: Tebak Suara Hewan</h3>
+          <button class="btn-primary" style="margin:12px 0;" onclick="playCurrentSoundQuiz()">🔊 Dengarkan Suara</button>
+          <div class="options-grid-3" id="mg-opts"></div>
+          <div id="mg-fb" class="feedback-banner">Hewan apakah yang bersuara tadi?</div>
+          <button class="btn-secondary" onclick="startMiniGame(4, null)">➡️ Suara Lainnya</button>
+        `;
+        sample.forEach(item => {
+          const b = document.createElement('button');
+          b.className = 'choice-tile';
+          b.innerHTML = `<div style="font-size:2.8rem;">${item.emoji}</div><strong>${item.name}</strong>`;
+          b.onclick = () => evaluateMiniGame(item.id === target.id, b, 'Permainan 4: Tebak Suara');
+          document.getElementById('mg-opts').appendChild(b);
+        });
+        playCurrentSoundQuiz();
+      } else if (num === 5) {
+        speak(`Permainan 5: Kelompokkan Hewan. Termasuk kelompok manakah ${target.name}?`);
+        const groups = [
+          { key: 'rumah', label: '🏡 Sekitar Rumah' },
+          { key: 'kebun', label: '🌿 Lingkungan Kebun' },
+          { key: 'peternakan', label: '🐄 Peternakan' },
+          { key: 'perairan', label: '💧 Perairan' }
+        ];
+        area.innerHTML = `
+          <h3>Permainan 5: Kelompokkan Lingkungan Hidup ${target.name}</h3>
+          <div style="font-size:5rem; margin:10px 0;">${target.emoji}</div>
+          <div class="options-grid-2" id="mg-opts"></div>
+          <div id="mg-fb" class="feedback-banner">Pilih lingkungan hidup yang tepat!</div>
+          <button class="btn-secondary" onclick="startMiniGame(5, null)">➡️ Hewan Lainnya</button>
+        `;
+        groups.forEach(g => {
+          const b = document.createElement('button');
+          b.className = 'choice-tile';
+          b.innerHTML = `<strong>${g.label}</strong>`;
+          b.onclick = () => evaluateMiniGame(g.key === target.group, b, 'Permainan 5: Kelompokkan Hewan');
+          document.getElementById('mg-opts').appendChild(b);
+        });
+      }
+    }
+
+    function evaluateMiniGame(isOk, btnEl, label) {
+      const fb = document.getElementById('mg-fb');
+      if (isOk) {
+        btnEl.classList.add('correct');
+        playSuccessReward(label);
+        fb.className = 'feedback-banner ok';
+        fb.textContent = '⭐ Wah, hebat! Kamu benar! Kamu mendapat bintang!';
+        speak('Wah, hebat! Kamu benar!');
+      } else {
+        btnEl.classList.add('wrong');
+        playGentleError();
+        fb.className = 'feedback-banner warn';
+        fb.textContent = '💪 Ayo coba lagi, teman!';
+        speak('Ayo coba lagi, teman!');
+      }
+    }
+
+    /* =====================================================================
+       8. MENU CERITA BERGAMBAR INTERAKTIF
+       ===================================================================== */
+    function renderStory() {
+      const p = BENI_STORY_PAGES[state.storyIndex];
+      document.getElementById('story-page-indicator').textContent = `Halaman ${state.storyIndex + 1} dari ${BENI_STORY_PAGES.length}`;
+      document.getElementById('story-visual').textContent = p.art;
+      document.getElementById('story-text').textContent = p.text;
+      document.getElementById('story-question').textContent = p.q;
+
+      const fb = document.getElementById('story-feedback');
+      fb.className = 'feedback-banner';
+      fb.textContent = 'Sentuh jawabanmu di atas!';
+
+      const optsDiv = document.getElementById('story-options');
+      optsDiv.innerHTML = '';
+      p.opts.forEach(o => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-tile';
+        btn.innerHTML = `<strong>${o.text}</strong>`;
+        btn.onclick = () => {
+          if (o.ok) {
+            btn.classList.add('correct');
+            playSuccessReward('Cerita Bergambar Beni');
+            fb.className = 'feedback-banner ok';
+            fb.textContent = '🎉 Wah, hebat! Kamu benar!';
+            speak('Wah, hebat! Kamu benar!');
+          } else {
+            btn.classList.add('wrong');
+            playGentleError();
+            fb.className = 'feedback-banner warn';
+            fb.textContent = '💪 Ayo coba lagi, teman!';
+            speak('Ayo coba lagi, teman!');
+          }
+        };
+        optsDiv.appendChild(btn);
+      });
+
+      document.getElementById('btn-prev-story').disabled = state.storyIndex === 0;
+      document.getElementById('btn-next-story').textContent = state.storyIndex === BENI_STORY_PAGES.length - 1 ? 'Selesai Cerita 🎉' : 'Lanjut Halaman ➡️';
+      speakStoryCurrent();
+    }
+
+    function speakStoryCurrent() {
+      const p = BENI_STORY_PAGES[state.storyIndex];
+      speak(`${p.text} ${p.q}`);
+    }
+
+    function moveStory(step) {
+      const next = state.storyIndex + step;
+      if (next >= 0 && next < BENI_STORY_PAGES.length) {
+        state.storyIndex = next;
+        renderStory();
+      } else if (next >= BENI_STORY_PAGES.length) {
+        speak('Hebat! Kamu sudah menyelesaikan cerita Petualangan Beni Mengenal Hewan di Sekitar Rumah.');
+        goHome();
+      }
+    }
+
+    /* =====================================================================
+       9. MENU AKU SAYANG HEWAN
+       ===================================================================== */
+    function renderCareTips() {
+      const grid = document.getElementById('care-tips-grid');
+      grid.innerHTML = '';
+      CARE_TIPS.forEach(t => {
+        const c = document.createElement('div');
+        c.className = 'info-tile';
+        c.innerHTML = `<span class="big-emoji">${t.emoji}</span><h4>${t.title}</h4><p>${t.desc}</p>`;
+        c.onclick = () => speak(`${t.title}. ${t.desc}`);
+        grid.appendChild(c);
+      });
+    }
+
+    function nextCareGameRound() {
+      const round = CARE_GAME_ROUNDS[state.careRound % CARE_GAME_ROUNDS.length];
+      state.careRound++;
+      const fb = document.getElementById('care-game-fb');
+      fb.className = 'feedback-banner';
+      fb.textContent = 'Sentuh gambar perilaku yang benar terhadap hewan!';
+
+      const choices = [
+        { ...round.good, ok: true },
+        { ...round.bad, ok: false }
+      ].sort(() => Math.random() - 0.5);
+
+      const box = document.getElementById('care-game-options');
+      box.innerHTML = '';
+      choices.forEach(ch => {
+        const b = document.createElement('button');
+        b.className = 'choice-tile';
+        b.innerHTML = `<div style="font-size:3.5rem;">${ch.emoji}</div><strong>${ch.text}</strong>`;
+        b.onclick = () => {
+          if (ch.ok) {
+            b.classList.add('correct');
+            playSuccessReward('Permainan Aku Sayang Hewan');
+            fb.className = 'feedback-banner ok';
+            fb.textContent = '💖 Wah, hebat! Kamu anak yang sayang hewan!';
+            speak('Wah, hebat! Kamu anak yang sayang hewan!');
+          } else {
+            b.classList.add('wrong');
+            playGentleError();
+            fb.className = 'feedback-banner warn';
+            fb.textContent = '💛 Ayo coba lagi, teman! Kita harus menyayangi hewan.';
+            speak('Ayo coba lagi, teman! Kita harus menyayangi hewan.');
+          }
+        };
+        box.appendChild(b);
+      });
+    }
+
+    /* =====================================================================
+       10. MENU KUIS DAN EVALUASI (10 PERTANYAAN)
+       ===================================================================== */
+    function startQuiz() {
+      state.quizIdx = 0;
+      state.quizPoints = 0;
+      state.quizRight = 0;
+      document.getElementById('quiz-active-box').classList.remove('hidden');
+      document.getElementById('quiz-finish-box').classList.add('hidden');
+      renderQuizItem();
+    }
+
+    function renderQuizItem() {
+      const item = QUIZ_QUESTIONS[state.quizIdx];
+      document.getElementById('quiz-step-label').textContent = `Pertanyaan ${state.quizIdx + 1} dari 10`;
+      document.getElementById('quiz-score-label').textContent = `Skor Kuis: ${state.quizPoints}`;
+      document.getElementById('quiz-progress-bar').style.width = `${(state.quizIdx + 1) * 10}%`;
+      document.getElementById('quiz-art').textContent = item.emoji;
+      document.getElementById('quiz-prompt').textContent = item.q;
+      document.getElementById('btn-next-quiz').classList.add('hidden');
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.className = 'feedback-banner';
+      fb.textContent = 'Pilih gambar jawaban yang benar!';
+
+      const choicesDiv = document.getElementById('quiz-choices');
+      choicesDiv.innerHTML = '';
+
+      [...item.opts].sort(() => Math.random() - 0.5).forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-tile';
+        btn.innerHTML = `<div style="font-size:3rem;">${opt.e}</div><strong>${opt.t}</strong>`;
+        btn.onclick = () => {
+          document.querySelectorAll('#quiz-choices .choice-tile').forEach(b => (b.disabled = true));
+          if (opt.t === item.ans) {
+            btn.classList.add('correct');
+            state.quizPoints += 10;
+            state.quizRight += 1;
+            playSuccessReward('Kuis Evaluasi Hewan di Sekitarku');
+            fb.className = 'feedback-banner ok';
+            fb.textContent = '🎉 Wah, hebat! Kamu benar! (+10 Poin)';
+            speak('Wah, hebat! Kamu benar!');
+          } else {
+            btn.classList.add('wrong');
+            playGentleError();
+            fb.className = 'feedback-banner warn';
+            fb.textContent = `😊 Jawaban yang benar adalah: ${item.ans}`;
+            speak(`Jawaban yang benar adalah ${item.ans}`);
+          }
+          document.getElementById('quiz-score-label').textContent = `Skor Kuis: ${state.quizPoints}`;
+          document.getElementById('btn-next-quiz').classList.remove('hidden');
+        };
+        choicesDiv.appendChild(btn);
+      });
+
+      speakQuizCurrent();
+    }
+
+    function speakQuizCurrent() {
+      const item = QUIZ_QUESTIONS[state.quizIdx];
+      if (item) speak(item.q);
+    }
+
+    function advanceQuiz() {
+      state.quizIdx++;
+      if (state.quizIdx < QUIZ_QUESTIONS.length) {
+        renderQuizItem();
+      } else {
+        document.getElementById('quiz-active-box').classList.add('hidden');
+        document.getElementById('quiz-finish-box').classList.remove('hidden');
+        document.getElementById('final-correct').textContent = state.quizRight;
+        document.getElementById('final-score').textContent = state.quizPoints;
+
+        const msg = state.quizPoints >= 80
+          ? `🌟 Luar biasa ${state.childName}! Kamu sangat mengenal hewan di sekitar kita dan menyayanginya!`
+          : `💖 Hebat ${state.childName}! Terima kasih sudah semangat belajar mengenal hewan di sekitar kita!`;
+        document.getElementById('final-motivation').textContent = msg;
+        speak(msg);
+      }
+    }
+
+    /* =====================================================================
+       11. HASIL BELAJAR, GOOGLE SPREADSHEET & GOOGLE DOCS
+       ===================================================================== */
+    function suggestDevLevel(pts) {
+      if (pts >= 100) return 'Berkembang Sangat Baik (BSB)';
+      if (pts >= 60) return 'Berkembang Sesuai Harapan (BSH)';
+      if (pts >= 20) return 'Mulai Berkembang (MB)';
+      return 'Belum Berkembang (BB)';
+    }
+
+    function renderReport() {
+      const dateStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('rep-name').textContent = state.childName;
+      document.getElementById('rep-date').textContent = dateStr;
+      document.getElementById('rep-games').textContent = `${state.gamesDoneSet.size} Permainan`;
+      document.getElementById('rep-correct').textContent = `${state.correctCount} Jawaban`;
+      document.getElementById('rep-score').textContent = `${state.points} Poin`;
+
+      const sel = document.getElementById('rep-dev-select');
+      sel.value = suggestDevLevel(state.points);
+      updateTeacherNoteTemplate();
+
+      document.getElementById('gas-url').value = localStorage.getItem('paud_hewan_sekitar_gas') || '';
+      checkConnection();
+      refreshOfflineCount();
+    }
+
+    function updateTeacherNoteTemplate() {
+      const level = document.getElementById('rep-dev-select').value;
+      document.getElementById('rep-teacher-note').value =
+        `Berdasarkan pengamatan proses belajar, interaksi, dan eksplorasi, ananda ${state.childName} berada pada capaian ${level}. ` +
+        `Ananda aktif mengamati ciri hewan di sekitar, menirukan gerakan, serta menunjukkan sikap menyayangi makhluk hidup.`;
+    }
+
+    function saveWebAppUrl() {
+      const url = document.getElementById('gas-url').value.trim();
+      localStorage.setItem('paud_hewan_sekitar_gas', url);
+      alert('URL Web App Google Apps Script berhasil disimpan!');
+    }
+
+    function checkConnection() {
+      const el = document.getElementById('conn-status');
+      if (!el) return;
+      if (navigator.onLine) {
+        el.textContent = 'Status Koneksi: 🟢 Online (Siap menyimpan ke Google Spreadsheet)';
+        el.style.color = '#2e7d32';
+      } else {
+        el.textContent = 'Status Koneksi: 🔴 Offline (Data akan diamankan sementara di perangkat)';
+        el.style.color = '#c62828';
+      }
+    }
+
+    window.addEventListener('online', checkConnection);
+    window.addEventListener('offline', checkConnection);
+
+    function refreshOfflineCount() {
+      const list = JSON.parse(localStorage.getItem('paud_hewan_sekitar_queue') || '[]');
+      const badge = document.getElementById('offline-badge');
+      if (badge) badge.textContent = list.length;
+    }
+
+    async function saveLearningResult() {
+      const approved = document.getElementById('teacher-approval-check').checked;
+      const msgBox = document.getElementById('sync-status-msg');
+      msgBox.classList.remove('hidden');
+
+      if (!approved) {
+        msgBox.className = 'feedback-banner warn';
+        msgBox.textContent = '⚠️ Mohon centang kotak persetujuan guru terlebih dahulu sebelum menyimpan data anak.';
+        return;
+      }
+
+      const url = document.getElementById('gas-url').value.trim() || localStorage.getItem('paud_hewan_sekitar_gas');
+      const devLevel = document.getElementById('rep-dev-select').value;
+      const note = document.getElementById('rep-teacher-note').value.trim();
+
+      const payload = {
+        tanggal: new Date().toLocaleString('id-ID'),
+        namaAnak: state.childName,
+        kelompok: 'Kelompok B (Usia 5-6 Tahun)',
+        jenisKegiatan: state.lastActivityType,
+        namaPermainan: Array.from(state.gamesDoneSet).join(', ') || state.lastGameName,
+        jumlahBenar: state.correctCount,
+        skor: state.points,
+        catatanGuru: `[${devLevel}] ${note}`
+      };
+
+      if (!navigator.onLine || !url) {
+        const q = JSON.parse(localStorage.getItem('paud_hewan_sekitar_queue') || '[]');
+        q.push(payload);
+        localStorage.setItem('paud_hewan_sekitar_queue', JSON.stringify(q));
+        refreshOfflineCount();
+        msgBox.className = 'feedback-banner warn';
+        msgBox.textContent = !navigator.onLine
+          ? '📴 Koneksi internet terputus. Data hasil belajar tersimpan aman di perangkat dan dapat dikirim saat online!'
+          : '⚠️ URL Web App belum diisi. Data disimpan di antrean perangkat. Baca Panduan Lengkap untuk menghubungkan Spreadsheet.';
+        return;
+      }
+
+      msgBox.className = 'feedback-banner';
+      msgBox.textContent = '⏳ Mengirim laporan hasil belajar ke Google Spreadsheet...';
+
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        msgBox.className = 'feedback-banner ok';
+        msgBox.textContent = '✅ Berhasil! Hasil belajar anak telah tersimpan ke Google Spreadsheet.';
+        speak('Data hasil belajar berhasil disimpan!');
+      } catch (err) {
+        const q = JSON.parse(localStorage.getItem('paud_hewan_sekitar_queue') || '[]');
+        q.push(payload);
+        localStorage.setItem('paud_hewan_sekitar_queue', JSON.stringify(q));
+        refreshOfflineCount();
+        msgBox.className = 'feedback-banner warn';
+        msgBox.textContent = '⚠️ Terjadi kesalahan jaringan. Data disimpan di antrean offline perangkat.';
+      }
+    }
+
+    async function syncOfflineQueue() {
+      const url = document.getElementById('gas-url').value.trim() || localStorage.getItem('paud_hewan_sekitar_gas');
+      const q = JSON.parse(localStorage.getItem('paud_hewan_sekitar_queue') || '[]');
+      const msgBox = document.getElementById('sync-status-msg');
+      msgBox.classList.remove('hidden');
+
+      if (q.length === 0) {
+        msgBox.className = 'feedback-banner';
+        msgBox.textContent = 'ℹ️ Tidak ada data offline di antrean.';
+        return;
+      }
+      if (!navigator.onLine || !url) {
+        msgBox.className = 'feedback-banner warn';
+        msgBox.textContent = '⚠️ Pastikan internet aktif dan URL Web App sudah disimpan.';
+        return;
+      }
+
+      try {
+        for (const item of q) {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(item)
+          });
+        }
+        localStorage.removeItem('paud_hewan_sekitar_queue');
+        refreshOfflineCount();
+        msgBox.className = 'feedback-banner ok';
+        msgBox.textContent = `✅ Semua (${q.length}) data offline berhasil dikirim ke Google Spreadsheet!`;
+      } catch (e) {
+        msgBox.className = 'feedback-banner warn';
+        msgBox.textContent = '⚠️ Gagal mengirim antrean data. Coba beberapa saat lagi.';
+      }
+    }
+
+    function exportReportForDocs() {
+      const devLevel = document.getElementById('rep-dev-select').value;
+      const note = document.getElementById('rep-teacher-note').value.trim();
+      const dateStr = document.getElementById('rep-date').textContent;
+
+      let doc = `LAPORAN PERKEMBANGAN & HASIL BELAJAR ANAK PAUD\n`;
+      doc += `Tema: HEWAN DI SEKITARKU (Petualangan Mengenal Hewan di Sekitarku)\n`;
+      doc += `Capaian Pembelajaran: Peserta didik memahami alam semesta beserta isinya.\n`;
+      doc += `================================================================\n`;
+      doc += `Nama Anak                : ${state.childName}\n`;
+      doc += `Kelompok                 : Kelompok B (Usia 5–6 Tahun)\n`;
+      doc += `Tanggal Kegiatan         : ${dateStr}\n`;
+      doc += `Permainan Diselesaikan   : ${state.gamesDoneSet.size} (${Array.from(state.gamesDoneSet).join(', ') || '-'})\n`;
+      doc += `Jumlah Jawaban Benar     : ${state.correctCount}\n`;
+      doc += `Skor Akhir               : ${state.points} Poin\n`;
+      doc += `Deskripsi Perkembangan   : ${devLevel}\n`;
+      doc += `Catatan Pengamatan Guru  :\n${note}\n`;
+
+      navigator.clipboard.writeText(doc).then(() => {
+        alert('Laporan pembelajaran berhasil disalin! Silakan buka Google Docs lalu tekan Tempeli / Paste (Ctrl+V) untuk menyimpannya sebagai dokumen.');
+      });
+    }
+  </script>
+</body>
+</html>
